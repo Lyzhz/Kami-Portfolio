@@ -22,8 +22,7 @@ const cormorant = Cormorant_Garamond({
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
+  weight: ["600"],
   variable: "--font-fraunces",
   display: "swap",
 });
