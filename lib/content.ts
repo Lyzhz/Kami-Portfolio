@@ -59,6 +59,20 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/camila-brito-8618aa18b/
 
 const projectsBase = [
   {
+    img: "/projects/evolve.webp",
+    url: "https://www.behance.net/gallery/253733083/Evolve-Finance-Brand-Design",
+    title: "Evolve Finance",
+    catPt: "Design de Marca",
+    catEn: "Brand Design",
+  },
+  {
+    img: "/projects/gellato.webp",
+    url: "https://www.behance.net/gallery/254188543/Gellato-Churros-Social-Media",
+    title: "Gellato Churros",
+    catPt: "Social Media",
+    catEn: "Social Media",
+  },
+  {
     img: "/projects/ecletika.png",
     url: "https://www.behance.net/gallery/187341477/ECLETIKA-Brand-Identidy",
     title: "ECLÉTIKA",
