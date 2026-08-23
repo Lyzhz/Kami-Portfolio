@@ -73,6 +73,13 @@ const projectsBase = [
     catEn: "Social Media",
   },
   {
+    img: "/projects/posters.webp",
+    url: "https://www.behance.net/gallery/186914797/Collection-of-Posters-Colecao-de-Posteres",
+    title: "Collection of Posters",
+    catPt: "Coleção de Pôsteres · Editorial",
+    catEn: "Poster Collection · Editorial",
+  },
+  {
     img: "/projects/ecletika.png",
     url: "https://www.behance.net/gallery/187341477/ECLETIKA-Brand-Identidy",
     title: "ECLÉTIKA",
