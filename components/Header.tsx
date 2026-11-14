@@ -1,124 +1,202 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import type { Lang, NavItem } from "@/lib/content";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useLang } from "./LangProvider";
 
-export default function Header({
-  nav,
-  lang,
-  toggleLang,
+const SECTION_IDS = ["work", "about", "experience", "contact"];
+
+/** Same-page anchors scroll natively; from other pages we route back home. */
+function SectionLink({
+  id,
+  onHome,
+  className,
+  onClick,
+  children,
 }: {
-  nav: NavItem[];
-  lang: Lang;
-  toggleLang: () => void;
+  id: string;
+  onHome: boolean;
+  className?: string;
+  onClick?: () => void;
+  children: React.ReactNode;
 }) {
+  if (onHome) {
+    return (
+      <a href={`#${id}`} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={`/#${id}`} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  );
+}
+
+function Brand({ onHome }: { onHome: boolean }) {
+  const inner = (
+    <>
+      <Image
+        src="/Logo-icon.png"
+        alt=""
+        width={34}
+        height={34}
+        priority
+        className="rounded-[9px]"
+      />
+      <span className="font-display text-[18px] font-semibold tracking-[-0.01em] whitespace-nowrap">
+        Camila Brito
+      </span>
+    </>
+  );
+  const className = "flex items-center gap-[10px]";
+  return onHome ? (
+    <a href="#top" className={className} aria-label="Camila Brito">
+      {inner}
+    </a>
+  ) : (
+    <Link href="/" className={className} aria-label="Camila Brito">
+      {inner}
+    </Link>
+  );
+}
+
+/** `localContact`: the page has its own contact section to scroll to. */
+export default function Header({ localContact = true }: { localContact?: boolean }) {
+  const { lang, t, toggle } = useLang();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const activeSection = useActiveSection(nav.map((n) => n.href.slice(1)));
-  const active = "text-[#2a2320] font-medium";
-  const dim = "text-[#a79e90]";
+  const reduce = useReducedMotion();
+  const activeSection = useActiveSection(onHome ? SECTION_IDS : []);
+
+  // Lock page scroll while the mobile menu covers the screen.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const langButton = (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={t.langToggle}
+      className="flex h-[38px] items-center gap-[6px] rounded-full border border-line px-[13px] text-[12px] font-medium tracking-[0.06em] cursor-pointer transition-colors duration-300 hover:border-ink"
+    >
+      <span className={lang === "pt" ? "text-ink" : "text-muted"}>PT</span>
+      <span className="text-line" aria-hidden>
+        /
+      </span>
+      <span className={lang === "en" ? "text-ink" : "text-muted"}>EN</span>
+    </button>
+  );
 
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between py-[18px] px-[clamp(24px,6vw,88px)] bg-[rgba(251,241,239,0.82)] backdrop-blur-[12px] border-b border-[#ecdcd8]">
-      <a href="#top" className="flex items-center gap-[11px]">
-        <Image
-          src="/Logo-icon.png"
-          alt="Logo Camila Brito"
-          width={36}
-          height={36}
-          priority
-          className="rounded-[8px]"
-        />
-        <span className="font-brand text-[21px] font-semibold tracking-[0.01em] whitespace-nowrap">
-          Camila Brito
-        </span>
-      </a>
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between px-5 md:px-10">
+        <Brand onHome={onHome} />
 
-      <nav className="hidden md:flex items-center gap-[clamp(14px,2.4vw,34px)]">
-        {nav.map((item) => {
-          const isActive = activeSection === item.href.slice(1);
-          return (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`text-[12px] tracking-[0.14em] uppercase pb-[3px] border-b transition-colors ${
-                isActive
-                  ? "text-[#2a2320] border-[#ea5554]"
-                  : "text-[#6c655b] border-transparent hover:text-[#2a2320]"
-              }`}
-            >
-              {item.label}
-            </a>
-          );
-        })}
-      </nav>
+        <nav className="hidden items-center gap-[34px] md:flex" aria-label="Principal">
+          {t.nav.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <SectionLink
+                key={item.id}
+                id={item.id}
+                onHome={onHome}
+                className={`relative py-[6px] text-[14.5px] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                  isActive
+                    ? "text-ink after:scale-x-100"
+                    : "text-muted after:scale-x-0 hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </SectionLink>
+            );
+          })}
+        </nav>
 
-      <div className="flex items-center gap-[10px]">
-        <button
-          onClick={toggleLang}
-          aria-label="Toggle language"
-          className="flex items-center gap-[6px] border border-[#decbc6] rounded-full px-[12px] py-[6px] cursor-pointer text-[11px] tracking-[0.12em] text-[#2a2320] transition-colors hover:border-[#ea5554]"
-        >
-          <span className={lang === "pt" ? active : dim}>PT</span>
-          <span className="text-[#c9c0b0]">/</span>
-          <span className={lang === "en" ? active : dim}>EN</span>
-        </button>
-
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          className="md:hidden flex items-center justify-center w-[38px] h-[38px] border border-[#decbc6] rounded-full text-[#2a2320] cursor-pointer transition-colors hover:border-[#ea5554]"
-        >
-          <Menu size={18} strokeWidth={1.5} />
-        </button>
+        <div className="flex items-center gap-[10px]">
+          {langButton}
+          <SectionLink
+            id="contact"
+            onHome={onHome || localContact}
+            className="hidden h-[38px] items-center rounded-full bg-ink px-[18px] text-[14px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent-fill hover:text-on-accent active:scale-[0.97] md:inline-flex"
+          >
+            {t.contactNav}
+          </SectionLink>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={t.menuOpen}
+            aria-expanded={open}
+            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line cursor-pointer transition-colors duration-300 hover:border-ink md:hidden"
+          >
+            <Menu size={18} strokeWidth={1.75} />
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-[#fbf1ef] flex flex-col md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-bg md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}
           >
-            <div className="flex items-center justify-between py-[18px] px-[clamp(24px,6vw,88px)] border-b border-[#ecdcd8]">
-              <span className="flex items-center gap-[11px]">
-                <Image
-                  src="/Logo-icon.png"
-                  alt="Logo Camila Brito"
-                  width={36}
-                  height={36}
-                  className="rounded-[8px]"
-                />
-                <span className="font-brand text-[21px] font-semibold tracking-[0.01em] whitespace-nowrap">
+            <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-5">
+              <span className="flex items-center gap-[10px]">
+                <Image src="/Logo-icon.png" alt="" width={34} height={34} className="rounded-[9px]" />
+                <span className="font-display text-[18px] font-semibold tracking-[-0.01em]">
                   Camila Brito
                 </span>
               </span>
               <button
+                type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className="flex items-center justify-center w-[38px] h-[38px] border border-[#decbc6] rounded-full text-[#2a2320] cursor-pointer"
+                aria-label={t.menuClose}
+                className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line cursor-pointer"
               >
-                <X size={18} strokeWidth={1.5} />
+                <X size={18} strokeWidth={1.75} />
               </button>
             </div>
-            <nav className="flex flex-col justify-center flex-1 px-[clamp(24px,6vw,88px)] gap-[8px]">
-              {nav.map((item, i) => (
-                <motion.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="font-serif text-[clamp(32px,9vw,52px)] font-medium leading-[1.1] text-[#2a2320] transition-colors hover:text-[#ea5554]"
-                  initial={{ opacity: 0, y: 14 }}
+            <nav className="flex flex-1 flex-col justify-center gap-[6px] px-5" aria-label="Menu">
+              {[...t.nav, { id: "contact", label: t.contactNav }].map((item, i) => (
+                <motion.div
+                  key={item.id}
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.05, duration: 0.4 }}
+                  transition={{ delay: 0.06 + i * 0.05, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  {item.label}
-                </motion.a>
+                  <SectionLink
+                    id={item.id}
+                    onHome={onHome || (localContact && item.id === "contact")}
+                    onClick={() => setOpen(false)}
+                    className="block py-[6px] font-display text-[clamp(38px,11vw,56px)] font-bold leading-[1.08] tracking-[-0.03em] transition-colors hover:text-accent"
+                  >
+                    {item.label}
+                  </SectionLink>
+                </motion.div>
               ))}
             </nav>
           </motion.div>

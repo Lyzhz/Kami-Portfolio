@@ -1,0 +1,320 @@
+{
+  "evolve-finance/01": {
+    "w": 1400,
+    "h": 788
+  },
+  "evolve-finance/02": {
+    "w": 1400,
+    "h": 788
+  },
+  "evolve-finance/03": {
+    "w": 900,
+    "h": 507,
+    "anim": true
+  },
+  "evolve-finance/04": {
+    "w": 1400,
+    "h": 788
+  },
+  "evolve-finance/05": {
+    "w": 1400,
+    "h": 788
+  },
+  "evolve-finance/06": {
+    "w": 1400,
+    "h": 788
+  },
+  "evolve-finance/07": {
+    "w": 1400,
+    "h": 785
+  },
+  "evolve-finance/08": {
+    "w": 1400,
+    "h": 933
+  },
+  "evolve-finance/09": {
+    "w": 959,
+    "h": 1080
+  },
+  "evolve-finance/10": {
+    "w": 948,
+    "h": 1080
+  },
+  "evolve-finance/11": {
+    "w": 1400,
+    "h": 785
+  },
+  "evolve-finance/12": {
+    "w": 958,
+    "h": 1080
+  },
+  "evolve-finance/13": {
+    "w": 967,
+    "h": 1080
+  },
+  "evolve-finance/14": {
+    "w": 1400,
+    "h": 1050
+  },
+  "gellato-churros/01": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/02": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/03": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/04": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/05": {
+    "w": 388,
+    "h": 692,
+    "anim": true
+  },
+  "gellato-churros/06": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/07": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/08": {
+    "w": 1080,
+    "h": 1920
+  },
+  "gellato-churros/09": {
+    "w": 1080,
+    "h": 1920
+  },
+  "colecao-de-posteres/01": {
+    "w": 1400,
+    "h": 1000
+  },
+  "colecao-de-posteres/02": {
+    "w": 1058,
+    "h": 944
+  },
+  "colecao-de-posteres/03": {
+    "w": 1058,
+    "h": 944
+  },
+  "colecao-de-posteres/04": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/05": {
+    "w": 1334,
+    "h": 1784
+  },
+  "colecao-de-posteres/06": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/07": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/08": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/09": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/10": {
+    "w": 1080,
+    "h": 1080
+  },
+  "colecao-de-posteres/11": {
+    "w": 1080,
+    "h": 1080
+  },
+  "colecao-de-posteres/12": {
+    "w": 1350,
+    "h": 1773
+  },
+  "colecao-de-posteres/13": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/14": {
+    "w": 1350,
+    "h": 1800
+  },
+  "colecao-de-posteres/15": {
+    "w": 1350,
+    "h": 1688
+  },
+  "ecletika/01": {
+    "w": 1200,
+    "h": 675
+  },
+  "ecletika/02": {
+    "w": 1200,
+    "h": 675
+  },
+  "ecletika/03": {
+    "w": 1200,
+    "h": 675
+  },
+  "ecletika/04": {
+    "w": 1200,
+    "h": 675
+  },
+  "ecletika/05": {
+    "w": 1200,
+    "h": 675
+  },
+  "ecletika/06": {
+    "w": 1200,
+    "h": 675
+  },
+  "ecletika/07": {
+    "w": 1400,
+    "h": 1050
+  },
+  "ecletika/08": {
+    "w": 1400,
+    "h": 1050
+  },
+  "agencia-owl/01": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/04": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/05": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/07": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/08": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/10": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/11": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/13": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/14": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/15": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/16": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/21": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/22": {
+    "w": 1400,
+    "h": 788
+  },
+  "agencia-owl/24": {
+    "w": 1400,
+    "h": 788
+  },
+  "sorveteria-churros/01": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/02": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/03": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/04": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/06": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/07": {
+    "w": 1080,
+    "h": 1920
+  },
+  "sorveteria-churros/08": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/09": {
+    "w": 1080,
+    "h": 1920
+  },
+  "sorveteria-churros/10": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/11": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/12": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sorveteria-churros/13": {
+    "w": 1080,
+    "h": 1350
+  },
+  "sorveteria-churros/14": {
+    "w": 1080,
+    "h": 1350
+  },
+  "sorveteria-churros/15": {
+    "w": 1080,
+    "h": 1350
+  },
+  "protetics/01": {
+    "w": 1400,
+    "h": 1050
+  },
+  "protetics/02": {
+    "w": 1400,
+    "h": 1050
+  },
+  "protetics/03": {
+    "w": 1400,
+    "h": 1050
+  },
+  "protetics/04": {
+    "w": 1168,
+    "h": 826
+  },
+  "protetics/06": {
+    "w": 1400,
+    "h": 990
+  }
+}

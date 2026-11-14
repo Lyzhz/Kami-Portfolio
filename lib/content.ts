@@ -1,13 +1,14 @@
 export type Lang = "pt" | "en";
 
 export interface NavItem {
+  id: string;
   label: string;
-  href: string;
 }
 export interface Service {
-  num: string;
   title: string;
   desc: string;
+  /** Project slugs that prove this skill. */
+  projects: string[];
 }
 export interface ExperienceItem {
   period: string;
@@ -15,197 +16,253 @@ export interface ExperienceItem {
   org: string;
   desc: string;
 }
-export interface Project {
-  img: string;
-  url: string;
-  title: string;
-  category: string;
-}
-export interface Translations {
-  heroEyebrow: string;
-  heroTagline: string;
-  heroAvailable: string;
-  heroCta: string;
-  aboutLabel: string;
-  aboutHeading: string;
-  aboutBody: string;
-  servicesLabel: string;
-  workLabel: string;
+export interface UI {
+  nav: NavItem[];
+  contactNav: string;
+  skip: string;
+  menuOpen: string;
+  menuClose: string;
+  langToggle: string;
+  available: string;
+  heroLine1: string;
+  heroLine2: string;
+  heroSub: string;
+  ctaWork: string;
+  cvLabel: string;
   workHeading: string;
   workBehance: string;
-  expLabel: string;
+  aboutHeading: string;
+  aboutBody: string[];
+  toolsLabel: string;
+  languagesLabel: string;
+  languages: string;
+  servicesHeading: string;
+  services: Service[];
   expHeading: string;
-  contactLabel: string;
+  experience: ExperienceItem[];
   contactHeading: string;
   contactBody: string;
-  cvLabel: string;
-  footerNote: string;
-}
-export interface Content {
-  t: Translations;
-  nav: NavItem[];
-  services: Service[];
-  experience: ExperienceItem[];
-  projects: Project[];
-  tags: string[];
+  copyEmail: string;
+  copied: string;
+  backToTop: string;
+  allProjects: string;
+  metaYear: string;
+  metaCategory: string;
+  metaScope: string;
+  metaTools: string;
+  viewOnBehance: string;
+  nextProject: string;
+  zoom: string;
+  close: string;
+  previous: string;
+  next: string;
+  notFoundTitle: string;
+  notFoundBody: string;
 }
 
 export const CV_FILE = "/Camila-Brito-CV.pdf";
-// TODO: trocar pelo e-mail real da Camila.
 export const EMAIL = "camilaalbrito@gmail.com";
 export const BEHANCE_URL = "https://www.behance.net/camilaabrito";
-export const WHATSAPP_URL = "https://wa.me/5511990182960";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/camila-brito-8618aa18b/";
 
-const projectsBase = [
-  {
-    img: "/projects/evolve.webp",
-    url: "https://www.behance.net/gallery/253733083/Evolve-Finance-Brand-Design",
-    title: "Evolve Finance",
-    catPt: "Design de Marca",
-    catEn: "Brand Design",
-  },
-  {
-    img: "/projects/gellato.webp",
-    url: "https://www.behance.net/gallery/254188543/Gellato-Churros-Social-Media",
-    title: "Gellato Churros",
-    catPt: "Social Media",
-    catEn: "Social Media",
-  },
-  {
-    img: "/projects/posters.webp",
-    url: "https://www.behance.net/gallery/186914797/Collection-of-Posters-Colecao-de-Posteres",
-    title: "Collection of Posters",
-    catPt: "Coleção de Pôsteres · Editorial",
-    catEn: "Poster Collection · Editorial",
-  },
-  {
-    img: "/projects/ecletika.png",
-    url: "https://www.behance.net/gallery/187341477/ECLETIKA-Brand-Identidy",
-    title: "ECLÉTIKA",
-    catPt: "Identidade de Marca",
-    catEn: "Brand Identity",
-  },
-  {
-    img: "/projects/owl.png",
-    url: "https://www.behance.net/gallery/241654377/Manual-de-Identidade-Visual-Agencia-Owl",
-    title: "Agência Owl",
-    catPt: "Manual de Identidade Visual",
-    catEn: "Brand Guidelines",
-  },
-  {
-    img: "/projects/sorveteria.png",
-    url: "https://www.behance.net/gallery/211430853/Social-Media-Sorveteria-Churros",
-    title: "Sorveteria & Churros",
-    catPt: "Social Media",
-    catEn: "Social Media",
-  },
-  {
-    img: "/projects/protetics.png",
-    url: "https://www.behance.net/gallery/213072995/Flyer-Trifold-Protetics",
-    title: "Protetics",
-    catPt: "Flyer Trifold · Editorial",
-    catEn: "Trifold Flyer · Editorial",
-  },
-];
+export const TOOLS = ["Photoshop", "Illustrator", "InDesign", "Figma", "Canva", "After Effects"];
 
-export function getContent(lang: Lang): Content {
-  const isPT = lang === "pt";
+const pt: UI = {
+  nav: [
+    { id: "work", label: "Projetos" },
+    { id: "about", label: "Sobre" },
+    { id: "experience", label: "Experiência" },
+  ],
+  contactNav: "Contato",
+  skip: "Pular para o conteúdo",
+  menuOpen: "Abrir menu",
+  menuClose: "Fechar menu",
+  langToggle: "Mudar idioma",
+  available: "Disponível para novas oportunidades",
+  heroLine1: "Camila Brito,",
+  heroLine2: "designer gráfica.",
+  heroSub:
+    "Crio identidades visuais, social media e peças editoriais para marcas que querem ser lembradas. Em São Paulo.",
+  ctaWork: "Ver projetos",
+  cvLabel: "Baixar currículo",
+  workHeading: "Projetos selecionados",
+  workBehance: "Ver tudo no Behance",
+  aboutHeading: "Design com propósito e cuidado em cada detalhe.",
+  aboutBody: [
+    "Sou formada em Publicidade e Propaganda pela Universidade Paulista e tenho mais de 2 anos de experiência em marketing e design gráfico, atuando no desenvolvimento criativo de marcas e conteúdos visuais.",
+    "Crio posts para redes sociais, banners, flyers e embalagens, e cuido da finalização de arquivos para impressão em grande escala. Gosto de unir estética, comunicação e estratégia para gerar resultado.",
+  ],
+  toolsLabel: "Ferramentas",
+  languagesLabel: "Idiomas",
+  languages: "Português nativo, inglês intermediário",
+  servicesHeading: "O que eu faço",
+  services: [
+    {
+      title: "Identidade Visual",
+      desc: "Logotipos, sistemas de marca e manuais que dão personalidade e consistência a cada projeto.",
+      projects: ["evolve-finance", "agencia-owl", "ecletika"],
+    },
+    {
+      title: "Social Media",
+      desc: "Posts, stories e campanhas que fortalecem a presença das marcas nas redes.",
+      projects: ["gellato-churros", "sorveteria-churros"],
+    },
+    {
+      title: "Design Gráfico e Editorial",
+      desc: "Flyers, pôsteres, banners e materiais impressos com atenção à tipografia e à hierarquia.",
+      projects: ["protetics", "colecao-de-posteres"],
+    },
+    {
+      title: "Marketing Digital",
+      desc: "Planejamento de campanhas, conteúdo para blog com foco em SEO e análise de resultados.",
+      projects: [],
+    },
+  ],
+  expHeading: "Experiência e formação",
+  experience: [
+    {
+      period: "jan 2026 - nov 2026",
+      role: "Assistente de Marketing",
+      org: "BR Work · Planejamento de Obras Turnkey e Facilities",
+      desc: "Planejamento e execução de ações de marketing digital e institucional, criação de peças gráficas e conteúdo para redes sociais, redação para e-mail marketing e blog e acompanhamento de métricas.",
+    },
+    {
+      period: "abr 2024 - dez 2025",
+      role: "Estágio em Marketing e Design Gráfico",
+      org: "BR Work · Planejamento de Obras Turnkey e Facilities",
+      desc: "Gestão de mídias sociais, criação de peças alinhadas à identidade visual da marca, planejamento de campanhas digitais e redação de blog com foco em SEO.",
+    },
+    {
+      period: "fev 2022 - dez 2025",
+      role: "Bacharelado em Publicidade e Propaganda",
+      org: "Universidade Paulista (UNIP)",
+      desc: "Formação com ênfase em criação, design e comunicação visual.",
+    },
+    {
+      period: "2025",
+      role: "Cursos complementares",
+      org: "Udemy",
+      desc: "Design Gráfico com Photoshop, Illustrator e InDesign (34 horas) e Figma para interfaces e protótipos (15,5 horas).",
+    },
+  ],
+  contactHeading: "Vamos conversar?",
+  contactBody:
+    "Estou disponível para vagas em empresas e agências e para projetos freelance de branding e social media.",
+  copyEmail: "Copiar e-mail",
+  copied: "E-mail copiado",
+  backToTop: "Voltar ao topo",
+  allProjects: "Todos os projetos",
+  metaYear: "Ano",
+  metaCategory: "Categoria",
+  metaScope: "Escopo",
+  metaTools: "Ferramentas",
+  viewOnBehance: "Ver no Behance",
+  nextProject: "Próximo projeto",
+  zoom: "Ampliar imagem",
+  close: "Fechar",
+  previous: "Imagem anterior",
+  next: "Próxima imagem",
+  notFoundTitle: "Página não encontrada",
+  notFoundBody: "Esse endereço não existe, mas os projetos continuam aqui.",
+};
 
-  const projects: Project[] = projectsBase.map((p) => ({
-    img: p.img,
-    url: p.url,
-    title: p.title,
-    category: isPT ? p.catPt : p.catEn,
-  }));
+const en: UI = {
+  nav: [
+    { id: "work", label: "Work" },
+    { id: "about", label: "About" },
+    { id: "experience", label: "Experience" },
+  ],
+  contactNav: "Contact",
+  skip: "Skip to content",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  langToggle: "Change language",
+  available: "Open to new opportunities",
+  heroLine1: "Camila Brito,",
+  heroLine2: "graphic designer.",
+  heroSub:
+    "I create brand identities, social media and editorial pieces for brands that want to be remembered. Based in São Paulo.",
+  ctaWork: "View work",
+  cvLabel: "Download résumé",
+  workHeading: "Selected work",
+  workBehance: "See everything on Behance",
+  aboutHeading: "Design with purpose and care in every detail.",
+  aboutBody: [
+    "I hold a degree in Advertising from Universidade Paulista and have over 2 years of experience in marketing and graphic design, working on the creative development of brands and visual content.",
+    "I create social media posts, banners, flyers and packaging, and prepare final files for large-scale printing. I like bringing aesthetics, communication and strategy together to get results.",
+  ],
+  toolsLabel: "Tools",
+  languagesLabel: "Languages",
+  languages: "Native Portuguese, intermediate English",
+  servicesHeading: "What I do",
+  services: [
+    {
+      title: "Brand Identity",
+      desc: "Logos, brand systems and guidelines that give each project personality and consistency.",
+      projects: ["evolve-finance", "agencia-owl", "ecletika"],
+    },
+    {
+      title: "Social Media",
+      desc: "Posts, stories and campaigns that strengthen a brand's presence online.",
+      projects: ["gellato-churros", "sorveteria-churros"],
+    },
+    {
+      title: "Graphic and Editorial Design",
+      desc: "Flyers, posters, banners and print pieces with care for typography and hierarchy.",
+      projects: ["protetics", "colecao-de-posteres"],
+    },
+    {
+      title: "Digital Marketing",
+      desc: "Campaign planning, SEO-focused blog content and performance analysis.",
+      projects: [],
+    },
+  ],
+  expHeading: "Experience and education",
+  experience: [
+    {
+      period: "Jan 2026 - Nov 2026",
+      role: "Marketing Assistant",
+      org: "BR Work · Turnkey Construction Planning and Facilities",
+      desc: "Planned and ran digital and institutional marketing actions, designed graphic pieces and social media content, wrote for email marketing and blog, and tracked performance metrics.",
+    },
+    {
+      period: "Apr 2024 - Dec 2025",
+      role: "Marketing and Graphic Design Intern",
+      org: "BR Work · Turnkey Construction Planning and Facilities",
+      desc: "Social media management, on-brand visual pieces, digital campaign planning and SEO-focused blog writing.",
+    },
+    {
+      period: "Feb 2022 - Dec 2025",
+      role: "BA in Advertising",
+      org: "Universidade Paulista (UNIP)",
+      desc: "Degree focused on creative work, design and visual communication.",
+    },
+    {
+      period: "2025",
+      role: "Additional courses",
+      org: "Udemy",
+      desc: "Graphic Design with Photoshop, Illustrator and InDesign (34 hours) and Figma for interfaces and prototypes (15.5 hours).",
+    },
+  ],
+  contactHeading: "Let's talk?",
+  contactBody:
+    "I'm available for in-house and agency roles and for freelance branding and social media projects.",
+  copyEmail: "Copy email",
+  copied: "Email copied",
+  backToTop: "Back to top",
+  allProjects: "All projects",
+  metaYear: "Year",
+  metaCategory: "Category",
+  metaScope: "Scope",
+  metaTools: "Tools",
+  viewOnBehance: "View on Behance",
+  nextProject: "Next project",
+  zoom: "Enlarge image",
+  close: "Close",
+  previous: "Previous image",
+  next: "Next image",
+  notFoundTitle: "Page not found",
+  notFoundBody: "That address doesn't exist, but the work is still here.",
+};
 
-  const nav: NavItem[] = isPT
-    ? [
-        { label: "Sobre", href: "#about" },
-        { label: "Serviços", href: "#services" },
-        { label: "Projetos", href: "#work" },
-        { label: "Experiência", href: "#experience" },
-        { label: "Contato", href: "#contact" },
-      ]
-    : [
-        { label: "About", href: "#about" },
-        { label: "Services", href: "#services" },
-        { label: "Work", href: "#work" },
-        { label: "Experience", href: "#experience" },
-        { label: "Contact", href: "#contact" },
-      ];
-
-  const services: Service[] = isPT
-    ? [
-        { num: "01", title: "Identidade Visual", desc: "Logotipos, sistemas de marca e manuais que dão personalidade e consistência a cada projeto." },
-        { num: "02", title: "Social Media", desc: "Design de conteúdo, feeds e campanhas que fortalecem a presença das marcas nas redes." },
-        { num: "03", title: "Design Gráfico", desc: "Flyers, banners e materiais impressos com atenção à tipografia, hierarquia e detalhe." },
-        { num: "04", title: "Marketing Digital", desc: "Planejamento de campanhas, conteúdo para blog com foco em SEO e análise de resultados." },
-      ]
-    : [
-        { num: "01", title: "Brand Identity", desc: "Logos, brand systems and guidelines that give each project personality and consistency." },
-        { num: "02", title: "Social Media", desc: "Content design, feeds and campaigns that strengthen a brand’s presence online." },
-        { num: "03", title: "Graphic Design", desc: "Flyers, banners and print pieces with care for typography, hierarchy and detail." },
-        { num: "04", title: "Digital Marketing", desc: "Campaign planning, SEO-focused blog content and performance analysis." },
-      ];
-
-  const experience: ExperienceItem[] = isPT
-    ? [
-        { period: "jan 2026 — atual", role: "Assistente de Marketing", org: "BR Work — Planejamento de Obras", desc: "Produção de peças em Adobe Photoshop e gestão de marketing de mídias sociais em tempo integral." },
-        { period: "abr 2024 — dez 2025", role: "Estágio · Marketing e Design Gráfico", org: "BR Work — Planejamento de Obras", desc: "Gestão de mídias sociais, criação de conteúdo alinhado à identidade visual, planejamento de campanhas digitais e redação de blogs com foco em SEO e engajamento." },
-        { period: "fev 2022 — dez 2025", role: "Bacharelado em Publicidade e Propaganda", org: "Universidade Paulista (UNIP)", desc: "Formação com ênfase em criação, design e comunicação visual." },
-      ]
-    : [
-        { period: "Jan 2026 — Present", role: "Marketing Assistant", org: "BR Work — Construction Planning", desc: "Full-time visual production in Adobe Photoshop and social media marketing management." },
-        { period: "Apr 2024 — Dec 2025", role: "Intern · Marketing & Graphic Design", org: "BR Work — Construction Planning", desc: "Social media management, on-brand content creation, digital campaign planning and SEO-focused blog writing for audience engagement." },
-        { period: "Feb 2022 — Dec 2025", role: "BA in Advertising", org: "Universidade Paulista (UNIP)", desc: "Degree focused on creative direction, design and visual communication." },
-      ];
-
-  const tags: string[] = isPT
-    ? ["Identidade Visual", "Social Media", "Design Gráfico", "Publicidade", "Adobe Photoshop"]
-    : ["Brand Identity", "Social Media", "Graphic Design", "Advertising", "Adobe Photoshop"];
-
-  const t: Translations = isPT
-    ? {
-        heroEyebrow: "Designer Gráfica · São Paulo, Brasil",
-        heroTagline: "Identidade visual, social media e design gráfico para marcas que querem ser lembradas.",
-        heroAvailable: "Disponível para freelance e vagas em agência",
-        heroCta: "Vamos conversar",
-        aboutLabel: "Sobre",
-        aboutHeading: "Design com propósito e cuidado em cada detalhe.",
-        aboutBody: "Sou Camila Brito, designer gráfica formada em Publicidade e Propaganda pela Universidade Paulista. Trabalho na intersecção entre marketing e design — criando identidades visuais, conteúdo para redes sociais e materiais que traduzem a essência de cada marca. Gosto de projetos que unem estratégia e estética, sempre com atenção aos detalhes.",
-        servicesLabel: "O que eu faço",
-        workLabel: "Projetos selecionados",
-        workHeading: "Trabalhos recentes",
-        workBehance: "Ver tudo no Behance",
-        expLabel: "Experiência",
-        expHeading: "Trajetória e formação",
-        contactLabel: "Contato",
-        contactHeading: "Vamos criar algo juntos?",
-        contactBody: "Estou aberta a novas oportunidades — freelas de social media, branding e vagas em agência de design. Vamos conversar.",
-        cvLabel: "Baixar currículo",
-        footerNote: "Feito com cuidado · São Paulo, Brasil",
-      }
-    : {
-        heroEyebrow: "Graphic Designer · São Paulo, Brazil",
-        heroTagline: "Brand identity, social media and graphic design for brands that want to be remembered.",
-        heroAvailable: "Available for freelance and agency roles",
-        heroCta: "Let’s talk",
-        aboutLabel: "About",
-        aboutHeading: "Design with purpose and care in every detail.",
-        aboutBody: "I’m Camila Brito, a graphic designer with a degree in Advertising from Universidade Paulista. I work at the intersection of marketing and design — building visual identities, social media content and materials that translate the essence of each brand. I love projects that pair strategy with aesthetics, always with care for the details.",
-        servicesLabel: "What I do",
-        workLabel: "Selected projects",
-        workHeading: "Recent work",
-        workBehance: "See all on Behance",
-        expLabel: "Experience",
-        expHeading: "Journey & education",
-        contactLabel: "Contact",
-        contactHeading: "Let’s create something together?",
-        contactBody: "I’m open to new opportunities — social media freelance, branding and roles at design agencies. Let’s talk.",
-        cvLabel: "Download résumé",
-        footerNote: "Made with care · São Paulo, Brazil",
-      };
-
-  return { t, nav, services, experience, projects, tags };
-}
+export const ui: Record<Lang, UI> = { pt, en };

@@ -1,41 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Fraunces, Jost } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/content";
+import { LangProvider } from "@/components/LangProvider";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://camila-brito.vercel.app";
 
-const jost = Jost({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-jost",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-fraunces",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#fbf1ef",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f4f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#131112" },
+  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Camila Brito · Designer Gráfica",
+  title: {
+    default: "Camila Brito · Designer Gráfica",
+    template: "%s · Camila Brito",
+  },
   description:
-    "Identidade visual, social media e design gráfico para marcas que querem ser lembradas. Portfólio de Camila Brito — São Paulo, Brasil.",
+    "Portfólio de Camila Brito, designer gráfica em São Paulo. Identidade visual, social media e design editorial para marcas que querem ser lembradas.",
   keywords: [
     "Camila Brito",
     "designer gráfica",
@@ -43,13 +40,14 @@ export const metadata: Metadata = {
     "social media",
     "design gráfico",
     "branding",
+    "portfólio",
     "São Paulo",
   ],
   authors: [{ name: "Camila Brito" }],
   openGraph: {
     title: "Camila Brito · Designer Gráfica",
     description:
-      "Identidade visual, social media e design gráfico para marcas que querem ser lembradas.",
+      "Identidade visual, social media e design editorial para marcas que querem ser lembradas.",
     type: "website",
     locale: "pt_BR",
   },
@@ -57,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Camila Brito · Designer Gráfica",
     description:
-      "Identidade visual, social media e design gráfico para marcas que querem ser lembradas.",
+      "Identidade visual, social media e design editorial para marcas que querem ser lembradas.",
   },
 };
 
@@ -81,15 +79,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt">
-      <body
-        className={`${jost.variable} ${cormorant.variable} ${fraunces.variable} font-sans overflow-x-clip`}
-      >
+    <html lang="pt-BR" data-scroll-behavior="smooth">
+      <body className={`${geist.variable} ${bricolage.variable} font-sans overflow-x-clip`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <LangProvider>{children}</LangProvider>
       </body>
     </html>
   );
