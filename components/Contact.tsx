@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { BEHANCE_URL, EMAIL, LINKEDIN_URL } from "@/lib/content";
 import { useLang } from "./LangProvider";
@@ -13,6 +13,10 @@ export default function Contact() {
   const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const backdrop = useRef<HTMLDivElement | null>(null);
+  // The backdrop logo drifts a little slower than the page, so the card feels layered.
+  const { scrollYProgress } = useScroll({ target: backdrop, offset: ["start end", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   useEffect(
     () => () => {
@@ -41,25 +45,43 @@ export default function Contact() {
       className="mx-auto max-w-[1360px] px-3 pt-[clamp(88px,12vw,170px)] md:px-6"
     >
       <Reveal className="relative overflow-hidden rounded-[28px] bg-brand px-[clamp(24px,6vw,88px)] py-[clamp(48px,7vw,104px)] text-on-brand">
-        {/* The white KAMI name: above the heading on phones, in the corner from md up. */}
-        <motion.div
-          aria-hidden
-          className="pointer-events-none mb-[28px] w-[112px] md:absolute md:right-[clamp(32px,5vw,80px)] md:top-[clamp(36px,5vw,72px)] md:mb-0 md:w-[clamp(150px,18vw,250px)]"
-          initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 }}
-        >
+        {/* Phones and tablets: the text fills the card, so the white KAMI name sits above it. */}
+        <div aria-hidden className="pointer-events-none mb-[28px] w-[132px] lg:hidden">
           <Image
             src="/brand/kami-stacked-white.png"
             alt=""
             width={746}
             height={640}
-            sizes="250px"
+            sizes="132px"
             className="h-auto w-full"
           />
-        </motion.div>
+        </div>
 
+        {/* From lg up: the KAMI name as a faded backdrop, whole and centered in the space right of the text. */}
+        <div
+          ref={backdrop}
+          aria-hidden
+          className="pointer-events-none absolute right-[3%] top-1/2 hidden w-[38%] max-w-[600px] min-[1280px]:w-[40%] min-[1400px]:w-[44%] -translate-y-1/2 lg:block"
+        >
+          <motion.div
+            className="relative w-full"
+            style={{ y: reduce ? 0 : drift, aspectRatio: "746 / 640" }}
+            initial={reduce ? false : { opacity: 0, scale: 1.08 }}
+            whileInView={{ opacity: 0.16, scale: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Image
+              src="/brand/kami-stacked-white.png"
+              alt=""
+              fill
+              sizes="600px"
+              className="object-contain"
+            />
+          </motion.div>
+        </div>
+
+        <div className="relative">
         <h2 className="relative max-w-[11ch] font-display text-[clamp(2.6rem,7.4vw,6.5rem)] font-extrabold leading-[0.98] tracking-[-0.045em]">
           {t.contactHeading} <span className="text-accent">{t.contactHeadingAccent}</span>
         </h2>
@@ -109,6 +131,7 @@ export default function Contact() {
             />
             {t.cvLabel}
           </a>
+        </div>
         </div>
       </Reveal>
     </section>
