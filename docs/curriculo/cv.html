@@ -23,40 +23,40 @@
   }
   .page { display: grid; grid-template-columns: 1fr 62mm; height: 297mm; }
   .main { padding: 13mm 11mm 0 15mm; }
-  .side { background: #f8d2cc; padding: 13mm 9mm 0 9mm; }
+  .side { background: #4f4086; color: #ffffff; padding: 13mm 9mm 0 9mm; }
   h1 {
     font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
-    font-size: 29pt; font-weight: 800; line-height: 1; letter-spacing: -0.035em;
+    font-size: 29pt; font-weight: 800; line-height: 1; letter-spacing: -0.035em; color: #17141f;
   }
   .role {
     font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
-    font-size: 13pt; font-weight: 700; color: #c4302f; letter-spacing: -0.02em; margin-top: 2.2mm;
+    font-size: 13pt; font-weight: 700; color: #4f4086; letter-spacing: -0.02em; margin-top: 2.2mm;
   }
   h2 {
     font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
     font-size: 11.5pt; font-weight: 700; letter-spacing: -0.015em;
     margin: 5mm 0 2.2mm; padding-bottom: 1.2mm; border-bottom: 0.4mm solid #1a1617;
   }
-  .side h2 { border-bottom-color: rgba(26, 22, 23, 0.35); margin-top: 6.5mm; }
-  .lead { margin-top: 4.4mm; color: #3d3638; }
+  .side h2 { border-bottom-color: rgba(255, 255, 255, 0.4); margin-top: 6.5mm; }
+  .lead { margin-top: 4.4mm; color: #3d3947; }
   .job { margin-top: 2.9mm; }
   h2 + .job { margin-top: 0; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .job-title { font-weight: 600; font-size: 10.2pt; }
-  .job-date { color: #665f61; font-size: 8.6pt; white-space: nowrap; }
-  .job-org { color: #c4302f; font-weight: 500; margin-top: 0.2mm; }
-  .job-note { color: #3d3638; }
+  .job-date { color: #5d586a; font-size: 8.6pt; white-space: nowrap; }
+  .job-org { color: #4f4086; font-weight: 500; margin-top: 0.2mm; }
+  .job-note { color: #3d3947; }
   ul { list-style: none; margin-top: 1.6mm; }
-  li { position: relative; padding-left: 3.6mm; margin-top: 0.65mm; color: #3d3638; }
-  li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: #e5484a; }
+  li { position: relative; padding-left: 3.6mm; margin-top: 0.65mm; color: #3d3947; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: #e2b540; }
   li b { font-weight: 600; color: #1a1617; }
-  .logo { width: 13mm; height: 13mm; border-radius: 3mm; display: block; }
+  .logo { width: 17mm; height: auto; display: block; transform: rotate(-10deg); }
   .side p { margin-top: 1.1mm; }
   .contact a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
   .contact p { margin-top: 1.5mm; }
-  .contact .k { display: block; font-size: 7.6pt; color: #6b5a5b; font-weight: 500; }
+  .contact .k { display: block; font-size: 7.6pt; color: #e2b540; font-weight: 600; }
   .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; margin-top: 1.6mm; }
-  .tags span { border: 0.25mm solid rgba(26, 22, 23, 0.4); border-radius: 99mm; padding: 0.5mm 2.3mm; font-size: 8.4pt; }
+  .tags span { border: 0.25mm solid rgba(255, 255, 255, 0.55); border-radius: 99mm; padding: 0.5mm 2.3mm; font-size: 8.4pt; }
 </style>
 </head>
 <body>
@@ -109,7 +109,7 @@
   </div>
 
   <div class="side">
-    <img class="logo" src="../../public/Logo-icon.png" alt="">
+    <img class="logo" src="../../public/brand/star-cat-yellow.png" alt="">
     <h2>Contato</h2>
     <div class="contact">
       <p><span class="k">Local</span>São Paulo, SP</p>

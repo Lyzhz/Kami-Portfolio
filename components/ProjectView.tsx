@@ -132,7 +132,7 @@ export default function ProjectView({ slug }: { slug: string }) {
           >
             <div>
               <p className="text-[15px] text-muted">{t.nextProject}</p>
-              <p className="mt-[8px] flex items-center gap-[0.3em] font-display text-[clamp(2.1rem,5.4vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.04em] transition-colors duration-300 group-hover:text-accent">
+              <p className="mt-[8px] flex items-center gap-[0.3em] font-display text-[clamp(2.1rem,5.4vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.04em] transition-colors duration-300 group-hover:text-highlight">
                 {next.title[lang]}
                 <ArrowRight
                   strokeWidth={1.5}

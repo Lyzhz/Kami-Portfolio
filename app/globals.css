@@ -1,8 +1,27 @@
 @import "tailwindcss";
 
+/* dark: follows the system unless the visitor picked a theme (data-theme on <html>). */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
 /*
-  Design tokens. One accent (the coral from the CB logo), one neutral family,
-  and the logo's pink as a color block. Light and dark follow the system.
+  Design tokens from the KAMI brand: purple #4f4086 and yellow #e2b540,
+  over violet-tinted neutrals. Light and dark follow the system until the
+  visitor picks one with the header toggle (stored as data-theme on <html>).
+
+  - brand: purple surfaces (hero and contact panels).
+  - accent: the brand yellow. Highlighted words sit on purple or dark
+    surfaces, and yellow fills always carry dark text (on-accent).
+  - highlight: a text-safe emphasis color for light surfaces, where yellow
+    text would be unreadable (purple in light mode, yellow in dark mode).
 
   Shape rule: media and tiles use 16px corners, large panels 28px,
   interactive controls are full pills.
@@ -10,33 +29,45 @@
 */
 :root {
   color-scheme: light dark;
-  --bg: #f7f4f3;
-  --surface: #eeeae8;
-  --ink: #1a1617;
-  --muted: #665f61;
-  --line: #e1dbd9;
-  --accent: #e5484a;
-  --accent-strong: #c4302f;
-  --accent-fill: #c4302f;
-  --on-accent: #ffffff;
-  --blush: #f8d2cc;
-  --on-blush: #1a1617;
-  --ok: #23874a;
+  --bg: #f6f5f9;
+  --surface: #ecebf2;
+  --ink: #17141f;
+  --muted: #5d586a;
+  --line: #e2dfea;
+  --brand: #4f4086;
+  --on-brand: #ffffff;
+  --accent: #e2b540;
+  --on-accent: #17141f;
+  --highlight: #4f4086;
+  --focus: #4f4086;
+  --ok: #3fbf72;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #131112;
-    --surface: #1f1b1c;
-    --ink: #f3eeed;
-    --muted: #a69fa1;
-    --line: #2f292b;
-    --accent: #f26663;
-    --accent-strong: #f58582;
-    --accent-fill: #f26663;
-    --on-accent: #1a1617;
-    --ok: #4cc17a;
+  :root:not([data-theme="light"]) {
+    --bg: #110f17;
+    --surface: #1b1824;
+    --ink: #f2f0f7;
+    --muted: #a39eb2;
+    --line: #2a2635;
+    --highlight: #e2b540;
+    --focus: #e2b540;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #110f17;
+  --surface: #1b1824;
+  --ink: #f2f0f7;
+  --muted: #a39eb2;
+  --line: #2a2635;
+  --highlight: #e2b540;
+  --focus: #e2b540;
 }
 
 @theme inline {
@@ -45,12 +76,11 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-fill: var(--accent-fill);
   --color-on-accent: var(--on-accent);
-  --color-blush: var(--blush);
-  --color-on-blush: var(--on-blush);
+  --color-highlight: var(--highlight);
   --color-ok: var(--ok);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -105,7 +135,7 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--accent-fill);
+    background: var(--accent);
     color: var(--on-accent);
   }
   a {
@@ -116,9 +146,13 @@
     scroll-margin-top: 84px;
   }
   :focus-visible {
-    outline: 2px solid var(--accent-strong);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  /* Purple panels: the purple ring would vanish, so focus turns yellow. */
+  .bg-brand :focus-visible {
+    outline-color: var(--accent);
   }
 }
 

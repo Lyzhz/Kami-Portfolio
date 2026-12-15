@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { BEHANCE_URL, CV_FILE, EMAIL, LINKEDIN_URL } from "@/lib/content";
 import { useLang } from "./LangProvider";
@@ -8,6 +10,7 @@ import Reveal from "./Reveal";
 
 export default function Contact() {
   const { t } = useLang();
+  const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -30,39 +33,58 @@ export default function Contact() {
   };
 
   const secondary =
-    "group inline-flex h-[50px] items-center gap-[9px] rounded-full border border-on-blush/30 px-[22px] text-[15px] font-medium transition-[border-color,transform] duration-300 hover:border-on-blush active:scale-[0.97]";
+    "group inline-flex h-[50px] items-center gap-[9px] rounded-full border border-on-brand/35 px-[22px] text-[15px] font-medium transition-[border-color,transform] duration-300 hover:border-on-brand active:scale-[0.97]";
 
   return (
     <section
       id="contact"
-      className="mx-auto max-w-[1360px] px-5 pt-[clamp(88px,12vw,170px)] md:px-10"
+      className="mx-auto max-w-[1360px] px-3 pt-[clamp(88px,12vw,170px)] md:px-6"
     >
-      <Reveal className="rounded-[28px] bg-blush px-[clamp(24px,5.5vw,84px)] py-[clamp(44px,7vw,104px)] text-on-blush">
-        <h2 className="font-display text-[clamp(2.6rem,7.4vw,6.5rem)] font-extrabold leading-[0.98] tracking-[-0.045em]">
-          {t.contactHeading}
+      <Reveal className="relative overflow-hidden rounded-[28px] bg-brand px-[clamp(24px,6vw,88px)] py-[clamp(48px,7vw,104px)] text-on-brand">
+        {/* The KAMI mascot, tucked into the corner like a sticker. */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute -right-[clamp(28px,3vw,40px)] -top-[clamp(28px,3vw,40px)] w-[clamp(130px,19vw,260px)] md:right-[clamp(24px,4vw,64px)] md:top-[clamp(28px,4vw,56px)]"
+          initial={reduce ? false : { rotate: -24, scale: 0.6, opacity: 0 }}
+          whileInView={{ rotate: -12, scale: 1, opacity: 1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 }}
+        >
+          <Image
+            src="/brand/star-cat-yellow.png"
+            alt=""
+            width={968}
+            height={924}
+            sizes="260px"
+            className="h-auto w-full"
+          />
+        </motion.div>
+
+        <h2 className="relative max-w-[11ch] font-display text-[clamp(2.6rem,7.4vw,6.5rem)] font-extrabold leading-[0.98] tracking-[-0.045em]">
+          {t.contactHeading} <span className="text-accent">{t.contactHeadingAccent}</span>
         </h2>
-        <p className="mt-[clamp(16px,2vw,24px)] max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.55] text-on-blush/75">
+        <p className="relative mt-[clamp(16px,2vw,24px)] max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.55] text-on-brand/80">
           {t.contactBody}
         </p>
 
-        <div className="mt-[clamp(28px,4vw,48px)] flex flex-wrap items-center gap-x-[14px] gap-y-[12px]">
+        <div className="relative mt-[clamp(28px,4vw,48px)] flex flex-wrap items-center gap-x-[14px] gap-y-[12px]">
           <a
             href={`mailto:${EMAIL}`}
-            className="break-all font-display text-[clamp(1.25rem,3vw,2.4rem)] font-semibold leading-[1.2] tracking-[-0.025em] underline decoration-on-blush/30 decoration-2 underline-offset-[0.22em] transition-[text-decoration-color] duration-300 hover:decoration-on-blush"
+            className="break-all font-display text-[clamp(1.25rem,3vw,2.4rem)] font-semibold leading-[1.2] tracking-[-0.025em] underline decoration-accent decoration-2 underline-offset-[0.22em] transition-[text-decoration-color] duration-300 hover:decoration-on-brand"
           >
             {EMAIL}
           </a>
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex h-[40px] items-center gap-[8px] rounded-full bg-on-blush px-[16px] text-[14px] font-medium text-blush cursor-pointer transition-transform duration-300 active:scale-[0.97]"
+            className="inline-flex h-[40px] items-center gap-[8px] rounded-full bg-accent px-[16px] text-[14px] font-semibold text-on-accent cursor-pointer transition-[background-color,transform] duration-300 hover:bg-on-brand active:scale-[0.97]"
           >
-            {copied ? <Check size={15} strokeWidth={2} /> : <Copy size={15} strokeWidth={1.75} />}
+            {copied ? <Check size={15} strokeWidth={2.25} /> : <Copy size={15} strokeWidth={2} />}
             <span aria-live="polite">{copied ? t.copied : t.copyEmail}</span>
           </button>
         </div>
 
-        <div className="mt-[clamp(26px,3.4vw,40px)] flex flex-wrap gap-[10px]">
+        <div className="relative mt-[clamp(26px,3.4vw,40px)] flex flex-wrap gap-[10px]">
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={secondary}>
             LinkedIn
             <ArrowUpRight

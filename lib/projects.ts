@@ -58,6 +58,7 @@ const ECLETIKA = "ecletika";
 const OWL = "agencia-owl";
 const SORVETERIA = "sorveteria-churros";
 const PROTETICS = "protetics";
+const GELLATO_CAMPAIGNS = "gellato-churros-campanhas";
 
 export const projects: Project[] = [
   {
@@ -98,32 +99,37 @@ export const projects: Project[] = [
     ]),
   },
   {
-    slug: GELLATO,
-    title: { pt: "Gellato Churros", en: "Gellato Churros" },
+    slug: GELLATO_CAMPAIGNS,
+    title: { pt: "Gellato Churros: Campanhas", en: "Gellato Churros: Campaigns" },
     category: { pt: "Social Media", en: "Social Media" },
     year: "2026",
-    color: "#12a0a6",
+    color: "#00a4a5",
     description: {
       pt: [
-        "Coleção de peças para as redes sociais da Gellato Churros, criadas a partir das necessidades e direcionamentos do cliente.",
-        "A série anuncia a chegada de novas unidades em cidades como Joinville, Santos e São José dos Campos, com contagem regressiva para a inauguração. O mascote da marca conduz as peças e mantém a identidade consistente em diferentes conceitos visuais.",
+        "Coleção de artes para as redes sociais da Gellato Churros, com campanhas de produto, datas comemorativas e formatos interativos.",
+        "A série \"Não ignore os sinais\" coloca o sorvete em cenas do dia a dia, como nuvens, café e semáforo. O conjunto também traz posts de milkshake, um quiz de quebra-cabeça, Dia dos Namorados, Halloween, Carnaval e um carrossel em que o produto aparece aos poucos conforme a pessoa arrasta.",
       ],
       en: [
-        "A collection of social media pieces for Gellato Churros, created from the client's needs and creative direction.",
-        "The series announces new stores opening in cities like Joinville, Santos and São José dos Campos, with a countdown to opening day. The brand mascot leads every piece and keeps the identity consistent across different visual concepts.",
+        "A collection of social media artwork for Gellato Churros, covering product campaigns, seasonal dates and interactive formats.",
+        "The \"Don't ignore the signs\" series drops the ice cream into everyday scenes like clouds, coffee and a traffic light. The set also includes milkshake posts, a puzzle quiz, Valentine's Day, Halloween, Carnival and a carousel where the product comes into focus as people swipe.",
       ],
     },
     scope: {
-      pt: "Stories de lançamento, contagem regressiva e motion",
-      en: "Launch stories, countdown series and motion",
+      pt: "Posts para feed, campanha de produto, datas comemorativas e carrossel interativo",
+      en: "Feed posts, product campaign, seasonal dates and interactive carousel",
     },
     tools: [],
-    behance: "https://www.behance.net/gallery/254188543/Gellato-Churros-Social-Media",
-    thumb: img(GELLATO, 4),
-    cover: { kind: "stories", imgs: [img(GELLATO, 1), img(GELLATO, 4), img(GELLATO, 3)] },
-    rows: rows(GELLATO, [
-      ["quad", [5, 2, 3, 4]],
-      ["quad", [6, 7, 8, 9]],
+    behance: "https://www.behance.net/gallery/258597385/Social-Media-Gellato-Churros",
+    thumb: img(GELLATO_CAMPAIGNS, 9),
+    cover: {
+      kind: "stories",
+      imgs: [img(GELLATO_CAMPAIGNS, 7), img(GELLATO_CAMPAIGNS, 9), img(GELLATO_CAMPAIGNS, 8)],
+    },
+    rows: rows(GELLATO_CAMPAIGNS, [
+      ["trio", [1, 2, 3]],
+      ["trio", [4, 5, 6]],
+      ["trio", [7, 8, 9]],
+      ["quad", [10, 11, 13, 14]],
     ]),
   },
   {
@@ -162,36 +168,64 @@ export const projects: Project[] = [
     ]),
   },
   {
-    slug: POSTERS,
-    title: { pt: "Coleção de Pôsteres", en: "Collection of Posters" },
-    category: { pt: "Pôsteres", en: "Poster Design" },
+    slug: ECLETIKA,
+    title: { pt: "ECLÉTIKA", en: "ECLÉTIKA" },
+    category: { pt: "Identidade de Marca", en: "Brand Identity" },
     year: "2023",
-    color: "#1b1b1e",
+    color: "#e57fa9",
     description: {
       pt: [
-        "Coleção de pôsteres autorais inspirados em música e cinema, feitos com a combinação de Photoshop e Illustrator e um pouco de Blender.",
-        "Cada peça explora uma linguagem diferente: texturas de impressão, colagem, tipografia experimental e cores saturadas.",
+        "A Eclétika é uma marca fictícia de roupas que celebra a diversidade e a individualidade, com uma abordagem inclusiva e voltada para a expressão pessoal.",
+        "A identidade usa uma mascote ilustrada, variações de cor vibrantes e um conjunto de figurinhas para dar à marca um tom jovem e livre, aplicado em tags e sacolas.",
       ],
       en: [
-        "A personal collection of posters inspired by music and film, made by combining Photoshop and Illustrator with a little Blender.",
-        "Each piece explores a different language: print textures, collage, experimental type and saturated color.",
+        "Eclétika is a fictional clothing brand that celebrates diversity and individuality, with an inclusive approach focused on personal expression.",
+        "The identity uses an illustrated mascot, vibrant color variations and a sticker set to give the brand a young, free tone, applied to tags and shopping bags.",
       ],
     },
     scope: {
-      pt: "Série autoral de pôsteres de música e cinema",
-      en: "Personal series of music and film posters",
+      pt: "Logotipo, variações de cor, tipografia, figurinhas e aplicações",
+      en: "Logo, color variations, typography, stickers and applications",
     },
-    tools: ["Photoshop", "Illustrator", "Blender"],
-    behance: "https://www.behance.net/gallery/186914797/Collection-of-Posters-Colecao-de-Posteres",
-    thumb: img(POSTERS, 1),
-    cover: { kind: "image", img: img(POSTERS, 1) },
-    rows: rows(POSTERS, [
+    tools: ["Illustrator", "Photoshop"],
+    behance: "https://www.behance.net/gallery/187341477/ECLETIKA-Brand-Identidy",
+    thumb: img(ECLETIKA, 7),
+    cover: { kind: "image", img: img(ECLETIKA, 7) },
+    rows: rows(ECLETIKA, [
       ["full", [1]],
-      ["trio", [5, 4, 6]],
       ["duo", [2, 3]],
-      ["trio", [9, 8, 7]],
-      ["duo", [10, 11]],
-      ["quad", [12, 13, 14, 15]],
+      ["duo", [4, 6]],
+      ["full", [5]],
+      ["duo", [7, 8]],
+    ]),
+  },
+  {
+    slug: GELLATO,
+    title: { pt: "Gellato Churros: Inaugurações", en: "Gellato Churros: Store Openings" },
+    category: { pt: "Social Media", en: "Social Media" },
+    year: "2026",
+    color: "#12a0a6",
+    description: {
+      pt: [
+        "Coleção de peças para as redes sociais da Gellato Churros, criadas a partir das necessidades e direcionamentos do cliente.",
+        "A série anuncia a chegada de novas unidades em cidades como Joinville, Santos e São José dos Campos, com contagem regressiva para a inauguração. O mascote da marca conduz as peças e mantém a identidade consistente em diferentes conceitos visuais.",
+      ],
+      en: [
+        "A collection of social media pieces for Gellato Churros, created from the client's needs and creative direction.",
+        "The series announces new stores opening in cities like Joinville, Santos and São José dos Campos, with a countdown to opening day. The brand mascot leads every piece and keeps the identity consistent across different visual concepts.",
+      ],
+    },
+    scope: {
+      pt: "Stories de lançamento, contagem regressiva e motion",
+      en: "Launch stories, countdown series and motion",
+    },
+    tools: [],
+    behance: "https://www.behance.net/gallery/254188543/Gellato-Churros-Social-Media",
+    thumb: img(GELLATO, 4),
+    cover: { kind: "stories", imgs: [img(GELLATO, 1), img(GELLATO, 4), img(GELLATO, 3)] },
+    rows: rows(GELLATO, [
+      ["quad", [5, 2, 3, 4]],
+      ["quad", [6, 7, 8, 9]],
     ]),
   },
   {
@@ -230,38 +264,6 @@ export const projects: Project[] = [
     ]),
   },
   {
-    slug: ECLETIKA,
-    title: { pt: "ECLÉTIKA", en: "ECLÉTIKA" },
-    category: { pt: "Identidade de Marca", en: "Brand Identity" },
-    year: "2023",
-    color: "#e57fa9",
-    description: {
-      pt: [
-        "A Eclétika é uma marca fictícia de roupas que celebra a diversidade e a individualidade, com uma abordagem inclusiva e voltada para a expressão pessoal.",
-        "A identidade usa uma mascote ilustrada, variações de cor vibrantes e um conjunto de figurinhas para dar à marca um tom jovem e livre, aplicado em tags e sacolas.",
-      ],
-      en: [
-        "Eclétika is a fictional clothing brand that celebrates diversity and individuality, with an inclusive approach focused on personal expression.",
-        "The identity uses an illustrated mascot, vibrant color variations and a sticker set to give the brand a young, free tone, applied to tags and shopping bags.",
-      ],
-    },
-    scope: {
-      pt: "Logotipo, variações de cor, tipografia, figurinhas e aplicações",
-      en: "Logo, color variations, typography, stickers and applications",
-    },
-    tools: ["Illustrator", "Photoshop"],
-    behance: "https://www.behance.net/gallery/187341477/ECLETIKA-Brand-Identidy",
-    thumb: img(ECLETIKA, 7),
-    cover: { kind: "image", img: img(ECLETIKA, 7) },
-    rows: rows(ECLETIKA, [
-      ["full", [1]],
-      ["duo", [2, 3]],
-      ["duo", [4, 6]],
-      ["full", [5]],
-      ["duo", [7, 8]],
-    ]),
-  },
-  {
     slug: PROTETICS,
     title: { pt: "Protetics", en: "Protetics" },
     category: { pt: "Design Editorial", en: "Editorial Design" },
@@ -291,6 +293,39 @@ export const projects: Project[] = [
       ["duo", [4, 6]],
     ]),
   },
+  {
+    slug: POSTERS,
+    title: { pt: "Coleção de Pôsteres", en: "Collection of Posters" },
+    category: { pt: "Pôsteres", en: "Poster Design" },
+    year: "2023",
+    color: "#1b1b1e",
+    description: {
+      pt: [
+        "Coleção de pôsteres autorais inspirados em música e cinema, feitos com a combinação de Photoshop e Illustrator e um pouco de Blender.",
+        "Cada peça explora uma linguagem diferente: texturas de impressão, colagem, tipografia experimental e cores saturadas.",
+      ],
+      en: [
+        "A personal collection of posters inspired by music and film, made by combining Photoshop and Illustrator with a little Blender.",
+        "Each piece explores a different language: print textures, collage, experimental type and saturated color.",
+      ],
+    },
+    scope: {
+      pt: "Série autoral de pôsteres de música e cinema",
+      en: "Personal series of music and film posters",
+    },
+    tools: ["Photoshop", "Illustrator", "Blender"],
+    behance: "https://www.behance.net/gallery/186914797/Collection-of-Posters-Colecao-de-Posteres",
+    thumb: img(POSTERS, 1),
+    cover: { kind: "image", img: img(POSTERS, 1) },
+    rows: rows(POSTERS, [
+      ["full", [1]],
+      ["trio", [5, 4, 6]],
+      ["duo", [2, 3]],
+      ["trio", [9, 8, 7]],
+      ["duo", [10, 11]],
+      ["quad", [12, 13, 14, 15]],
+    ]),
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -304,7 +339,7 @@ export function getNextProject(slug: string): Project {
 
 /** Three drifting columns of real work shown in the hero. */
 export const heroWall: Img[][] = [
-  [img(GELLATO, 4), img(POSTERS, 5), img(EVOLVE, 10), img(SORVETERIA, 4), img(POSTERS, 13)],
-  [img(POSTERS, 9), img(EVOLVE, 13), img(GELLATO, 7), img(ECLETIKA, 7), img(SORVETERIA, 7)],
-  [img(SORVETERIA, 10), img(POSTERS, 6), img(GELLATO, 2), img(EVOLVE, 12), img(PROTETICS, 1)],
+  [img(GELLATO, 4), img(POSTERS, 5), img(EVOLVE, 10), img(GELLATO_CAMPAIGNS, 9), img(POSTERS, 13)],
+  [img(POSTERS, 9), img(EVOLVE, 13), img(GELLATO_CAMPAIGNS, 7), img(ECLETIKA, 7), img(SORVETERIA, 7)],
+  [img(SORVETERIA, 10), img(POSTERS, 6), img(GELLATO_CAMPAIGNS, 8), img(EVOLVE, 12), img(PROTETICS, 1)],
 ];

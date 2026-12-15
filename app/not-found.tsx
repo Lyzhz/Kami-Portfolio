@@ -20,7 +20,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/#work"
-          className="group mt-[32px] inline-flex h-[52px] items-center gap-[10px] rounded-full bg-ink px-[26px] text-[15.5px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent-fill hover:text-on-accent active:scale-[0.97]"
+          className="group mt-[32px] inline-flex h-[52px] items-center gap-[10px] rounded-full bg-ink px-[26px] text-[15.5px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.97]"
         >
           <ArrowLeft
             size={17}

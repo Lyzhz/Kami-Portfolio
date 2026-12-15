@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useLang } from "./LangProvider";
 
@@ -39,23 +40,41 @@ function SectionLink({
   );
 }
 
-function Brand({ onHome }: { onHome: boolean }) {
-  const inner = (
-    <>
+/** The KAMI wordmark: full color on light pages, white on dark ones. */
+export function Wordmark({
+  className = "",
+  priority = false,
+  sizes = "260px",
+}: {
+  className?: string;
+  priority?: boolean;
+  sizes?: string;
+}) {
+  return (
+    <span className={`relative block aspect-[2256/535] ${className}`}>
       <Image
-        src="/Logo-icon.png"
+        src="/brand/kami-wordmark.png"
         alt=""
-        width={34}
-        height={34}
-        priority
-        className="rounded-[9px]"
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="object-contain dark:hidden"
       />
-      <span className="font-display text-[18px] font-semibold tracking-[-0.01em] whitespace-nowrap">
-        Camila Brito
-      </span>
-    </>
+      <Image
+        src="/brand/kami-wordmark-white.png"
+        alt=""
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="hidden object-contain dark:block"
+      />
+    </span>
   );
-  const className = "flex items-center gap-[10px]";
+}
+
+function Brand({ onHome }: { onHome: boolean }) {
+  const inner = <Wordmark priority className="h-[30px] transition-transform duration-500 ease-out-soft group-hover:-rotate-2" />;
+  const className = "group flex items-center";
   return onHome ? (
     <a href="#top" className={className} aria-label="Camila Brito">
       {inner}
@@ -131,12 +150,13 @@ export default function Header({ localContact = true }: { localContact?: boolean
           })}
         </nav>
 
-        <div className="flex items-center gap-[10px]">
+        <div className="flex items-center gap-[8px] md:gap-[10px]">
           {langButton}
+          <ThemeToggle />
           <SectionLink
             id="contact"
             onHome={onHome || localContact}
-            className="hidden h-[38px] items-center rounded-full bg-ink px-[18px] text-[14px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent-fill hover:text-on-accent active:scale-[0.97] md:inline-flex"
+            className="hidden h-[38px] items-center rounded-full bg-ink px-[18px] text-[14px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.97] md:inline-flex"
           >
             {t.contactNav}
           </SectionLink>
@@ -165,12 +185,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
             transition={{ duration: reduce ? 0 : 0.2 }}
           >
             <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-5">
-              <span className="flex items-center gap-[10px]">
-                <Image src="/Logo-icon.png" alt="" width={34} height={34} className="rounded-[9px]" />
-                <span className="font-display text-[18px] font-semibold tracking-[-0.01em]">
-                  Camila Brito
-                </span>
-              </span>
+              <Wordmark className="h-[30px]" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -192,7 +207,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
                     id={item.id}
                     onHome={onHome || (localContact && item.id === "contact")}
                     onClick={() => setOpen(false)}
-                    className="block py-[6px] font-display text-[clamp(38px,11vw,56px)] font-bold leading-[1.08] tracking-[-0.03em] transition-colors hover:text-accent"
+                    className="block py-[6px] font-display text-[clamp(38px,11vw,56px)] font-bold leading-[1.08] tracking-[-0.03em] transition-colors hover:text-highlight"
                   >
                     {item.label}
                   </SectionLink>

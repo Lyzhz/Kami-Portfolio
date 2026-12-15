@@ -11,10 +11,10 @@ import ProjectCover from "./ProjectCover";
 type Span = "full" | "wide" | "narrow";
 
 /**
- * One feature tile, then pairs that alternate wide/narrow.
+ * A feature tile, pairs that alternate wide/narrow, and a closing feature.
  * Paired tiles share one height so their captions line up.
  */
-const LAYOUT: Span[] = ["full", "wide", "narrow", "narrow", "wide", "wide", "narrow"];
+const LAYOUT: Span[] = ["full", "wide", "narrow", "narrow", "wide", "wide", "narrow", "full"];
 
 const spanClass: Record<Span, string> = {
   full: "md:col-span-12",
@@ -64,7 +64,7 @@ function Tile({ project, span, index }: { project: Project; span: Span; index: n
               {project.category[lang]}, {project.year}
             </p>
           </div>
-          <span className="mt-[2px] flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-line transition-[background-color,border-color,color] duration-300 group-hover:border-accent-fill group-hover:bg-accent-fill group-hover:text-on-accent">
+          <span className="mt-[2px] flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border border-line transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
             <ArrowUpRight
               size={18}
               strokeWidth={1.75}

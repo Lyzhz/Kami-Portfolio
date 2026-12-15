@@ -22,7 +22,8 @@ export default function ProjectCover({
         {cover.imgs.map((im, i) => (
           <div
             key={im.src}
-            className={`relative aspect-[9/16] w-[25%] overflow-hidden rounded-[10px] shadow-[0_22px_44px_-20px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out-soft md:rounded-[14px] ${
+            style={{ aspectRatio: `${im.w} / ${im.h}` }}
+            className={`relative ${im.h / im.w > 1.5 ? "w-[25%]" : "w-[28%]"} overflow-hidden rounded-[10px] shadow-[0_22px_44px_-20px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out-soft md:rounded-[14px] ${
               i === 1
                 ? "-translate-y-[5%] group-hover:-translate-y-[9%]"
                 : "translate-y-[6%] group-hover:translate-y-[2%]"
