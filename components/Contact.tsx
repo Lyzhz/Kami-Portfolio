@@ -82,7 +82,7 @@ export default function Contact() {
         </div>
 
         <div className="relative">
-        <h2 className="relative max-w-[11ch] font-display text-[clamp(2.6rem,7.4vw,6.5rem)] font-extrabold leading-[0.98] tracking-[-0.045em]">
+        <h2 className="relative max-w-[11ch] font-display text-[clamp(2.6rem,7.4vw,6.5rem)] font-medium leading-[0.98] tracking-[-0.045em]">
           {t.contactHeading} <span className="text-accent">{t.contactHeadingAccent}</span>
         </h2>
         <p className="relative mt-[clamp(16px,2vw,24px)] max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.55] text-on-brand/80">
