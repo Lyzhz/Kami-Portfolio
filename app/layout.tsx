@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka } from "next/font/google";
+import { Sour_Gummy } from "next/font/google";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/content";
 import { LangProvider } from "@/components/LangProvider";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://camila-brito.vercel.app";
 
-const fredoka = Fredoka({
+const sourGummy = Sour_Gummy({
   subsets: ["latin"],
-  variable: "--font-fredoka",
+  variable: "--font-sour-gummy",
   display: "swap",
 });
 
@@ -80,7 +80,7 @@ export default function RootLayout({
         {/* Applies a saved theme before first paint, so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${fredoka.variable} font-sans overflow-x-clip`}>
+      <body className={`${sourGummy.variable} font-sans overflow-x-clip`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
