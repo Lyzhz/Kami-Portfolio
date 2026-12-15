@@ -31,6 +31,7 @@ export interface UI {
   heroSub: string;
   ctaWork: string;
   cvLabel: string;
+  cvFile: string;
   workHeading: string;
   workBehance: string;
   aboutHeading: string;
@@ -63,7 +64,6 @@ export interface UI {
   notFoundBody: string;
 }
 
-export const CV_FILE = "/Camila-Brito-CV.pdf";
 export const EMAIL = "camilaalbrito@gmail.com";
 export const BEHANCE_URL = "https://www.behance.net/camilaabrito";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/camila-brito-8618aa18b/";
@@ -90,6 +90,7 @@ const pt: UI = {
     "Crio identidades visuais, social media e peças editoriais para marcas que querem ser lembradas. Em São Paulo.",
   ctaWork: "Ver projetos",
   cvLabel: "Baixar currículo",
+  cvFile: "/Camila-Brito-CV.pdf",
   workHeading: "Projetos selecionados",
   workBehance: "Ver tudo no Behance",
   aboutHeading: "Design com propósito e cuidado em cada detalhe.",
@@ -192,6 +193,7 @@ const en: UI = {
     "I create brand identities, social media and editorial pieces for brands that want to be remembered. Based in São Paulo.",
   ctaWork: "View work",
   cvLabel: "Download résumé",
+  cvFile: "/Camila-Brito-CV-EN.pdf",
   workHeading: "Selected work",
   workBehance: "See everything on Behance",
   aboutHeading: "Design with purpose and care in every detail.",

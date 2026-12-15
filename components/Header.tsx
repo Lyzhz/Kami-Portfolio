@@ -44,7 +44,7 @@ function SectionLink({
 export function Wordmark({
   className = "",
   priority = false,
-  sizes = "260px",
+  sizes = "520px",
 }: {
   className?: string;
   priority?: boolean;
@@ -73,7 +73,7 @@ export function Wordmark({
 }
 
 function Brand({ onHome }: { onHome: boolean }) {
-  const inner = <Wordmark priority className="h-[30px] transition-transform duration-500 ease-out-soft group-hover:-rotate-2" />;
+  const inner = <Wordmark priority className="h-[36px] md:h-[48px] lg:h-[60px] transition-transform duration-500 ease-out-soft group-hover:-rotate-2" />;
   const className = "group flex items-center";
   return onHome ? (
     <a href="#top" className={className} aria-label="Camila Brito">
@@ -127,10 +127,10 @@ export default function Header({ localContact = true }: { localContact?: boolean
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between px-5 md:px-10">
+      <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between px-5 md:h-[88px] md:px-10">
         <Brand onHome={onHome} />
 
-        <nav className="hidden items-center gap-[34px] md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-[clamp(22px,2.4vw,34px)] lg:flex" aria-label="Principal">
           {t.nav.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -138,7 +138,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
                 key={item.id}
                 id={item.id}
                 onHome={onHome}
-                className={`relative py-[6px] text-[14.5px] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                className={`relative py-[6px] font-nav text-[15px] tracking-[0.01em] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
                   isActive
                     ? "text-ink after:scale-x-100"
                     : "text-muted after:scale-x-0 hover:text-ink"
@@ -156,7 +156,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
           <SectionLink
             id="contact"
             onHome={onHome || localContact}
-            className="hidden h-[38px] items-center rounded-full bg-ink px-[18px] text-[14px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.97] md:inline-flex"
+            className="hidden h-[38px] items-center rounded-full bg-ink px-[18px] text-[14px] font-medium text-bg transition-[background-color,color,transform] duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.97] lg:inline-flex"
           >
             {t.contactNav}
           </SectionLink>
@@ -165,7 +165,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
             onClick={() => setOpen(true)}
             aria-label={t.menuOpen}
             aria-expanded={open}
-            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line cursor-pointer transition-colors duration-300 hover:border-ink md:hidden"
+            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line cursor-pointer transition-colors duration-300 hover:border-ink lg:hidden"
           >
             <Menu size={18} strokeWidth={1.75} />
           </button>
@@ -178,14 +178,14 @@ export default function Header({ localContact = true }: { localContact?: boolean
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-bg md:hidden"
+            className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-bg lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.2 }}
           >
             <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-5">
-              <Wordmark className="h-[30px]" />
+              <Wordmark className="h-[36px]" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -207,7 +207,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
                     id={item.id}
                     onHome={onHome || (localContact && item.id === "contact")}
                     onClick={() => setOpen(false)}
-                    className="block py-[6px] font-display text-[clamp(38px,11vw,56px)] font-bold leading-[1.08] tracking-[-0.03em] transition-colors hover:text-highlight"
+                    className="block py-[8px] font-nav text-[clamp(26px,7.4vw,40px)] leading-[1.15] transition-colors hover:text-highlight"
                   >
                     {item.label}
                   </SectionLink>

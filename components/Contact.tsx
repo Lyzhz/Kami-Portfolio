@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
-import { BEHANCE_URL, CV_FILE, EMAIL, LINKEDIN_URL } from "@/lib/content";
+import { BEHANCE_URL, EMAIL, LINKEDIN_URL } from "@/lib/content";
 import { useLang } from "./LangProvider";
 import Reveal from "./Reveal";
 
@@ -41,22 +41,22 @@ export default function Contact() {
       className="mx-auto max-w-[1360px] px-3 pt-[clamp(88px,12vw,170px)] md:px-6"
     >
       <Reveal className="relative overflow-hidden rounded-[28px] bg-brand px-[clamp(24px,6vw,88px)] py-[clamp(48px,7vw,104px)] text-on-brand">
-        {/* The KAMI mascot, tucked into the corner like a sticker. */}
+        {/* The yellow KAMI logo, upright: above the heading on phones, in the corner from md up. */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -right-[clamp(28px,3vw,40px)] -top-[clamp(28px,3vw,40px)] w-[clamp(130px,19vw,260px)] md:right-[clamp(24px,4vw,64px)] md:top-[clamp(28px,4vw,56px)]"
-          initial={reduce ? false : { rotate: -24, scale: 0.6, opacity: 0 }}
-          whileInView={{ rotate: -12, scale: 1, opacity: 1 }}
+          className="pointer-events-none mb-[28px] w-[112px] md:absolute md:right-[clamp(32px,5vw,80px)] md:top-[clamp(36px,5vw,72px)] md:mb-0 md:w-[clamp(150px,18vw,250px)]"
+          initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 }}
         >
           <Image
-            src="/brand/star-cat-yellow.png"
+            src="/brand/kami-square-yellow.png"
             alt=""
-            width={968}
-            height={924}
-            sizes="260px"
-            className="h-auto w-full"
+            width={1081}
+            height={1001}
+            sizes="250px"
+            className="h-auto w-full rounded-2xl shadow-[0_24px_48px_-24px_rgba(12,8,30,0.6)]"
           />
         </motion.div>
 
@@ -101,7 +101,7 @@ export default function Contact() {
               className="transition-transform duration-300 ease-out-soft group-hover:translate-x-[2px] group-hover:-translate-y-[2px]"
             />
           </a>
-          <a href={CV_FILE} download className={secondary}>
+          <a href={t.cvFile} download className={secondary}>
             <Download
               size={17}
               strokeWidth={1.75}
