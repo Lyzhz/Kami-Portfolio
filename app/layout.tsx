@@ -20,8 +20,8 @@ const bricolage = Bricolage_Grotesque({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#131112" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#110f17" },
   ],
 };
 
@@ -75,11 +75,17 @@ const jsonLd = {
   knowsAbout: ["Identidade Visual", "Social Media", "Design Gráfico", "Branding", "Publicidade"],
 };
 
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth">
+    <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Applies a saved theme before first paint, so there is no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className={`${geist.variable} ${bricolage.variable} font-sans overflow-x-clip`}>
         <script
           type="application/ld+json"

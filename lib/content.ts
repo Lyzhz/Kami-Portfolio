@@ -23,6 +23,8 @@ export interface UI {
   menuOpen: string;
   menuClose: string;
   langToggle: string;
+  themeToLight: string;
+  themeToDark: string;
   available: string;
   heroLine1: string;
   heroLine2: string;
@@ -41,6 +43,7 @@ export interface UI {
   expHeading: string;
   experience: ExperienceItem[];
   contactHeading: string;
+  contactHeadingAccent: string;
   contactBody: string;
   copyEmail: string;
   copied: string;
@@ -78,9 +81,11 @@ const pt: UI = {
   menuOpen: "Abrir menu",
   menuClose: "Fechar menu",
   langToggle: "Mudar idioma",
+  themeToLight: "Usar tema claro",
+  themeToDark: "Usar tema escuro",
   available: "Disponível para novas oportunidades",
   heroLine1: "Camila Brito,",
-  heroLine2: "designer gráfica.",
+  heroLine2: "design gráfico.",
   heroSub:
     "Crio identidades visuais, social media e peças editoriais para marcas que querem ser lembradas. Em São Paulo.",
   ctaWork: "Ver projetos",
@@ -105,7 +110,7 @@ const pt: UI = {
     {
       title: "Social Media",
       desc: "Posts, stories e campanhas que fortalecem a presença das marcas nas redes.",
-      projects: ["gellato-churros", "sorveteria-churros"],
+      projects: ["gellato-churros-campanhas", "gellato-churros", "sorveteria-churros"],
     },
     {
       title: "Design Gráfico e Editorial",
@@ -145,7 +150,8 @@ const pt: UI = {
       desc: "Design Gráfico com Photoshop, Illustrator e InDesign (34 horas) e Figma para interfaces e protótipos (15,5 horas).",
     },
   ],
-  contactHeading: "Vamos conversar?",
+  contactHeading: "Vamos",
+  contactHeadingAccent: "conversar?",
   contactBody:
     "Estou disponível para vagas em empresas e agências e para projetos freelance de branding e social media.",
   copyEmail: "Copiar e-mail",
@@ -177,9 +183,11 @@ const en: UI = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   langToggle: "Change language",
+  themeToLight: "Use light theme",
+  themeToDark: "Use dark theme",
   available: "Open to new opportunities",
   heroLine1: "Camila Brito,",
-  heroLine2: "graphic designer.",
+  heroLine2: "graphic design.",
   heroSub:
     "I create brand identities, social media and editorial pieces for brands that want to be remembered. Based in São Paulo.",
   ctaWork: "View work",
@@ -204,7 +212,7 @@ const en: UI = {
     {
       title: "Social Media",
       desc: "Posts, stories and campaigns that strengthen a brand's presence online.",
-      projects: ["gellato-churros", "sorveteria-churros"],
+      projects: ["gellato-churros-campanhas", "gellato-churros", "sorveteria-churros"],
     },
     {
       title: "Graphic and Editorial Design",
@@ -244,7 +252,8 @@ const en: UI = {
       desc: "Graphic Design with Photoshop, Illustrator and InDesign (34 hours) and Figma for interfaces and prototypes (15.5 hours).",
     },
   ],
-  contactHeading: "Let's talk?",
+  contactHeading: "Let's",
+  contactHeadingAccent: "talk?",
   contactBody:
     "I'm available for in-house and agency roles and for freelance branding and social media projects.",
   copyEmail: "Copy email",
