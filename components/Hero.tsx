@@ -50,7 +50,7 @@ export default function Hero() {
             {t.available}
           </motion.p>
 
-          <h1 className="mt-[clamp(22px,3.4vh,34px)] whitespace-nowrap font-display text-[clamp(2.1rem,12.2cqw,5.4rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
+          <h1 className="mt-[clamp(22px,3.4vh,34px)] whitespace-nowrap font-display text-[clamp(2.1rem,12.2cqw,5.4rem)] font-medium leading-[1.02] tracking-[-0.04em]">
             <span className="block overflow-hidden pb-[0.08em]">
               <motion.span variants={line} className="block">
                 {t.heroLine1}
