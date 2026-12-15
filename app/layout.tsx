@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Sour_Gummy } from "next/font/google";
+import { National_Park } from "next/font/google";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/content";
 import { LangProvider } from "@/components/LangProvider";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://camila-brito.vercel.app";
 
-const sourGummy = Sour_Gummy({
+const nationalPark = National_Park({
   subsets: ["latin"],
-  variable: "--font-sour-gummy",
+  variable: "--font-national-park",
   display: "swap",
 });
 
@@ -80,7 +80,7 @@ export default function RootLayout({
         {/* Applies a saved theme before first paint, so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${sourGummy.variable} font-sans overflow-x-clip`}>
+      <body className={`${nationalPark.variable} font-sans overflow-x-clip`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
