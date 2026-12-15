@@ -11,10 +11,10 @@ import ProjectCover from "./ProjectCover";
 type Span = "full" | "wide" | "narrow";
 
 /**
- * A feature tile, pairs that alternate wide/narrow, and a closing feature.
+ * A feature tile, then pairs that alternate wide/narrow.
  * Paired tiles share one height so their captions line up.
  */
-const LAYOUT: Span[] = ["full", "wide", "narrow", "narrow", "wide", "wide", "narrow", "full"];
+const LAYOUT: Span[] = ["full", "wide", "narrow", "narrow", "wide", "wide", "narrow"];
 
 const spanClass: Record<Span, string> = {
   full: "md:col-span-12",
