@@ -130,7 +130,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
       <div className="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between px-5 md:h-[88px] md:px-10">
         <Brand onHome={onHome} />
 
-        <nav className="hidden items-center gap-[clamp(22px,2.4vw,34px)] lg:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-[clamp(20px,2.6vw,36px)] lg:flex" aria-label="Principal">
           {t.nav.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -138,7 +138,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
                 key={item.id}
                 id={item.id}
                 onHome={onHome}
-                className={`relative py-[6px] font-nav text-[15px] tracking-[0.01em] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                className={`relative py-[6px] font-nav text-[16.5px] font-bold transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
                   isActive
                     ? "text-ink after:scale-x-100"
                     : "text-muted after:scale-x-0 hover:text-ink"
@@ -207,7 +207,7 @@ export default function Header({ localContact = true }: { localContact?: boolean
                     id={item.id}
                     onHome={onHome || (localContact && item.id === "contact")}
                     onClick={() => setOpen(false)}
-                    className="block py-[8px] font-nav text-[clamp(26px,7.4vw,40px)] leading-[1.15] transition-colors hover:text-highlight"
+                    className="block py-[6px] font-nav text-[clamp(36px,10.5vw,54px)] font-bold leading-[1.12] transition-colors hover:text-highlight"
                   >
                     {item.label}
                   </SectionLink>

@@ -41,7 +41,7 @@ export default function Contact() {
       className="mx-auto max-w-[1360px] px-3 pt-[clamp(88px,12vw,170px)] md:px-6"
     >
       <Reveal className="relative overflow-hidden rounded-[28px] bg-brand px-[clamp(24px,6vw,88px)] py-[clamp(48px,7vw,104px)] text-on-brand">
-        {/* The yellow KAMI logo, upright: above the heading on phones, in the corner from md up. */}
+        {/* The white KAMI name: above the heading on phones, in the corner from md up. */}
         <motion.div
           aria-hidden
           className="pointer-events-none mb-[28px] w-[112px] md:absolute md:right-[clamp(32px,5vw,80px)] md:top-[clamp(36px,5vw,72px)] md:mb-0 md:w-[clamp(150px,18vw,250px)]"
@@ -51,12 +51,12 @@ export default function Contact() {
           transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.15 }}
         >
           <Image
-            src="/brand/kami-square-yellow.png"
+            src="/brand/kami-stacked-white.png"
             alt=""
-            width={1081}
-            height={1001}
+            width={746}
+            height={640}
             sizes="250px"
-            className="h-auto w-full rounded-2xl shadow-[0_24px_48px_-24px_rgba(12,8,30,0.6)]"
+            className="h-auto w-full"
           />
         </motion.div>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Oi } from "next/font/google";
+import { Balsamiq_Sans, Bricolage_Grotesque, Geist } from "next/font/google";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/content";
 import { LangProvider } from "@/components/LangProvider";
 import "./globals.css";
@@ -12,10 +12,10 @@ const geist = Geist({
   display: "swap",
 });
 
-const oi = Oi({
-  weight: "400",
+const balsamiq = Balsamiq_Sans({
+  weight: ["400", "700"],
   subsets: ["latin"],
-  variable: "--font-oi-face",
+  variable: "--font-balsamiq",
   display: "swap",
 });
 
@@ -93,7 +93,7 @@ export default function RootLayout({
         {/* Applies a saved theme before first paint, so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${geist.variable} ${bricolage.variable} ${oi.variable} font-sans overflow-x-clip`}>
+      <body className={`${geist.variable} ${bricolage.variable} ${balsamiq.variable} font-sans overflow-x-clip`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
