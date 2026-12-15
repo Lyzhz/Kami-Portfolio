@@ -47,7 +47,7 @@ export default function About() {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <div id="services" className="scroll-mt-[84px]">
+        <div id="services" className="scroll-mt-[80px] md:scroll-mt-[104px]">
           <h3 className="font-display text-[clamp(1.35rem,2vw,1.75rem)] font-semibold tracking-[-0.02em]">
             {t.servicesHeading}
           </h3>

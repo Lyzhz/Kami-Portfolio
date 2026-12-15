@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowDown, Download } from "lucide-react";
-import { CV_FILE } from "@/lib/content";
 import { useLang } from "./LangProvider";
 import HeroWall from "./HeroWall";
 
@@ -33,7 +32,7 @@ export default function Hero() {
 
   return (
     <section className="mx-auto max-w-[1360px] px-3 pt-3 md:px-6 md:pt-5">
-      <div className="grid overflow-hidden rounded-[28px] bg-brand text-on-brand lg:min-h-[calc(100dvh-68px-40px)] lg:max-h-[860px] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+      <div className="grid overflow-hidden rounded-[28px] bg-brand text-on-brand lg:min-h-[calc(100dvh-88px-40px)] lg:max-h-[860px] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <motion.div
           variants={stagger}
           initial={reduce ? false : "hidden"}
@@ -84,7 +83,7 @@ export default function Hero() {
               />
             </a>
             <a
-              href={CV_FILE}
+              href={t.cvFile}
               download
               className="group inline-flex h-[52px] items-center gap-[10px] rounded-full border border-on-brand/40 px-[24px] text-[15.5px] font-medium transition-[border-color,transform] duration-300 hover:border-on-brand active:scale-[0.97]"
             >
