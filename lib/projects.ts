@@ -133,7 +133,7 @@ export const projects: Project[] = [
   },
   {
     slug: OWL,
-    title: { pt: "Agência Owl", en: "Agência Owl" },
+    title: { pt: "Agência Owl", en: "Owl Agency" },
     category: { pt: "Manual de Identidade Visual", en: "Brand Guidelines" },
     year: "2026",
     color: "#f3efe9",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
   },
   {
     slug: SORVETERIA,
-    title: { pt: "Sorveteria & Churros", en: "Sorveteria & Churros" },
+    title: { pt: "Sorveteria & Churros", en: "Ice Cream & Churros" },
     category: { pt: "Social Media", en: "Social Media" },
     year: "2024",
     color: "#1cb5a9",
