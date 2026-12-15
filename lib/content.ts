@@ -116,7 +116,7 @@ const pt: UI = {
     {
       title: "Design Gráfico e Editorial",
       desc: "Flyers, pôsteres, banners e materiais impressos com atenção à tipografia e à hierarquia.",
-      projects: ["protetics", "colecao-de-posteres"],
+      projects: ["protetics"],
     },
     {
       title: "Marketing Digital",
@@ -219,7 +219,7 @@ const en: UI = {
     {
       title: "Graphic and Editorial Design",
       desc: "Flyers, posters, banners and print pieces with care for typography and hierarchy.",
-      projects: ["protetics", "colecao-de-posteres"],
+      projects: ["protetics"],
     },
     {
       title: "Digital Marketing",

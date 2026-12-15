@@ -53,7 +53,6 @@ function rows(slug: string, spec: [RowKind, number[]][]): Row[] {
 
 const EVOLVE = "evolve-finance";
 const GELLATO = "gellato-churros";
-const POSTERS = "colecao-de-posteres";
 const ECLETIKA = "ecletika";
 const OWL = "agencia-owl";
 const SORVETERIA = "sorveteria-churros";
@@ -293,39 +292,6 @@ export const projects: Project[] = [
       ["duo", [4, 6]],
     ]),
   },
-  {
-    slug: POSTERS,
-    title: { pt: "Coleção de Pôsteres", en: "Collection of Posters" },
-    category: { pt: "Pôsteres", en: "Poster Design" },
-    year: "2023",
-    color: "#1b1b1e",
-    description: {
-      pt: [
-        "Coleção de pôsteres autorais inspirados em música e cinema, feitos com a combinação de Photoshop e Illustrator e um pouco de Blender.",
-        "Cada peça explora uma linguagem diferente: texturas de impressão, colagem, tipografia experimental e cores saturadas.",
-      ],
-      en: [
-        "A personal collection of posters inspired by music and film, made by combining Photoshop and Illustrator with a little Blender.",
-        "Each piece explores a different language: print textures, collage, experimental type and saturated color.",
-      ],
-    },
-    scope: {
-      pt: "Série autoral de pôsteres de música e cinema",
-      en: "Personal series of music and film posters",
-    },
-    tools: ["Photoshop", "Illustrator", "Blender"],
-    behance: "https://www.behance.net/gallery/186914797/Collection-of-Posters-Colecao-de-Posteres",
-    thumb: img(POSTERS, 1),
-    cover: { kind: "image", img: img(POSTERS, 1) },
-    rows: rows(POSTERS, [
-      ["full", [1]],
-      ["trio", [5, 4, 6]],
-      ["duo", [2, 3]],
-      ["trio", [9, 8, 7]],
-      ["duo", [10, 11]],
-      ["quad", [12, 13, 14, 15]],
-    ]),
-  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -339,7 +305,7 @@ export function getNextProject(slug: string): Project {
 
 /** Three drifting columns of real work shown in the hero. */
 export const heroWall: Img[][] = [
-  [img(GELLATO, 4), img(POSTERS, 5), img(EVOLVE, 10), img(GELLATO_CAMPAIGNS, 9), img(POSTERS, 13)],
-  [img(POSTERS, 9), img(EVOLVE, 13), img(GELLATO_CAMPAIGNS, 7), img(ECLETIKA, 7), img(SORVETERIA, 7)],
-  [img(SORVETERIA, 10), img(POSTERS, 6), img(GELLATO_CAMPAIGNS, 8), img(EVOLVE, 12), img(PROTETICS, 1)],
+  [img(GELLATO, 4), img(OWL, 22), img(EVOLVE, 10), img(GELLATO_CAMPAIGNS, 9), img(SORVETERIA, 13)],
+  [img(GELLATO, 7), img(EVOLVE, 13), img(GELLATO_CAMPAIGNS, 7), img(ECLETIKA, 7), img(SORVETERIA, 7)],
+  [img(SORVETERIA, 10), img(GELLATO, 9), img(GELLATO_CAMPAIGNS, 8), img(EVOLVE, 12), img(PROTETICS, 1)],
 ];
