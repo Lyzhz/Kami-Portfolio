@@ -1,27 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Balsamiq_Sans, Bricolage_Grotesque, Geist } from "next/font/google";
+import { Balsamiq_Sans } from "next/font/google";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/content";
 import { LangProvider } from "@/components/LangProvider";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://camila-brito.vercel.app";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
 const balsamiq = Balsamiq_Sans({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-balsamiq",
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -93,7 +81,7 @@ export default function RootLayout({
         {/* Applies a saved theme before first paint, so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className={`${geist.variable} ${bricolage.variable} ${balsamiq.variable} font-sans overflow-x-clip`}>
+      <body className={`${balsamiq.variable} font-sans overflow-x-clip`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

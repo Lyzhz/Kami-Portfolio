@@ -57,17 +57,17 @@ export default function Contact() {
           />
         </div>
 
-        {/* From lg up: the KAMI name as a faded backdrop, whole and centered in the space right of the text. */}
+        {/* From lg up: the solid white KAMI name, whole and centered in the space right of the text. */}
         <div
           ref={backdrop}
           aria-hidden
-          className="pointer-events-none absolute right-[3%] top-1/2 hidden w-[38%] max-w-[600px] min-[1280px]:w-[40%] min-[1400px]:w-[44%] -translate-y-1/2 lg:block"
+          className="pointer-events-none absolute right-[3%] top-1/2 hidden w-[calc(38%-117px)] max-w-[483px] min-[1280px]:w-[calc(40%-117px)] min-[1400px]:w-[calc(44%-117px)] -translate-y-1/2 lg:block"
         >
           <motion.div
             className="relative w-full"
             style={{ y: reduce ? 0 : drift, aspectRatio: "746 / 640" }}
             initial={reduce ? false : { opacity: 0, scale: 1.08 }}
-            whileInView={{ opacity: 0.16, scale: 1 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -75,7 +75,7 @@ export default function Contact() {
               src="/brand/kami-stacked-white.png"
               alt=""
               fill
-              sizes="600px"
+              sizes="480px"
               className="object-contain"
             />
           </motion.div>

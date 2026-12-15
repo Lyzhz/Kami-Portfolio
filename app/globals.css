@@ -83,9 +83,10 @@
   --color-highlight: var(--highlight);
   --color-ok: var(--ok);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, sans-serif;
-  --font-nav: var(--font-balsamiq), var(--font-geist), ui-sans-serif, sans-serif;
+  /* One typeface across the site: Balsamiq Sans (400 and 700). */
+  --font-sans: var(--font-balsamiq), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-balsamiq), ui-sans-serif, system-ui, sans-serif;
+  --font-nav: var(--font-balsamiq), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
