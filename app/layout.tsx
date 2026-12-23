@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { National_Park } from "next/font/google";
 import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/content";
 import { LangProvider } from "@/components/LangProvider";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://camila-brito.vercel.app";
@@ -85,7 +86,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <LangProvider>{children}</LangProvider>
+        <MotionProvider>
+          <LangProvider>{children}</LangProvider>
+        </MotionProvider>
       </body>
     </html>
   );

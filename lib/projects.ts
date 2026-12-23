@@ -1,3 +1,4 @@
+import type { ServiceId } from "./content";
 import sizes from "./image-sizes.json";
 
 export interface Img {
@@ -302,6 +303,13 @@ export function getNextProject(slug: string): Project {
   const i = projects.findIndex((p) => p.slug === slug);
   return projects[(i + 1) % projects.length];
 }
+
+/** Three pieces fanned out on each service card. Marketing has none to show. */
+export const serviceShots: Partial<Record<ServiceId, [Img, Img, Img]>> = {
+  identity: [img(EVOLVE, 10), img(ECLETIKA, 8), img(ECLETIKA, 7)],
+  social: [img(GELLATO_CAMPAIGNS, 2), img(SORVETERIA, 7), img(GELLATO_CAMPAIGNS, 7)],
+  editorial: [img(PROTETICS, 4), img(PROTETICS, 2), img(PROTETICS, 1)],
+};
 
 /** Three drifting columns of real work shown in the hero. */
 export const heroWall: Img[][] = [

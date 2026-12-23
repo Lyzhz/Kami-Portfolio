@@ -4,7 +4,9 @@ export interface NavItem {
   id: string;
   label: string;
 }
+export type ServiceId = "identity" | "social" | "editorial" | "marketing";
 export interface Service {
+  id: ServiceId;
   title: string;
   desc: string;
   /** Project slugs that prove this skill. */
@@ -104,21 +106,25 @@ const pt: UI = {
   servicesHeading: "O que eu faço",
   services: [
     {
+      id: "identity",
       title: "Identidade Visual",
       desc: "Logotipos, sistemas de marca e manuais que dão personalidade e consistência a cada projeto.",
       projects: ["evolve-finance", "agencia-owl", "ecletika"],
     },
     {
+      id: "social",
       title: "Social Media",
       desc: "Posts, stories e campanhas que fortalecem a presença das marcas nas redes.",
       projects: ["gellato-churros-campanhas", "gellato-churros", "sorveteria-churros"],
     },
     {
+      id: "editorial",
       title: "Design Gráfico e Editorial",
       desc: "Flyers, pôsteres, banners e materiais impressos com atenção à tipografia e à hierarquia.",
       projects: ["protetics"],
     },
     {
+      id: "marketing",
       title: "Marketing Digital",
       desc: "Planejamento de campanhas, conteúdo para blog com foco em SEO e análise de resultados.",
       projects: [],
@@ -207,21 +213,25 @@ const en: UI = {
   servicesHeading: "What I do",
   services: [
     {
+      id: "identity",
       title: "Brand Identity",
       desc: "Logos, brand systems and guidelines that give each project personality and consistency.",
       projects: ["evolve-finance", "agencia-owl", "ecletika"],
     },
     {
+      id: "social",
       title: "Social Media",
       desc: "Posts, stories and campaigns that strengthen a brand's presence online.",
       projects: ["gellato-churros-campanhas", "gellato-churros", "sorveteria-churros"],
     },
     {
+      id: "editorial",
       title: "Graphic and Editorial Design",
       desc: "Flyers, posters, banners and print pieces with care for typography and hierarchy.",
       projects: ["protetics"],
     },
     {
+      id: "marketing",
       title: "Digital Marketing",
       desc: "Campaign planning, SEO-focused blog content and performance analysis.",
       projects: [],
