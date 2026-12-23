@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, stagger, type Variants } from "motion/react";
 import { ArrowDown, Download } from "lucide-react";
 import { useLang } from "./LangProvider";
 import HeroWall from "./HeroWall";
+import InkPanel from "./ink/InkPanel";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const stagger: Variants = {
+const sequence: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+  show: { transition: { delayChildren: stagger(0.09, { startDelay: 0.05 }) } },
 };
 
 const rise: Variants = {
@@ -28,14 +29,13 @@ const line: Variants = {
  */
 export default function Hero() {
   const { t } = useLang();
-  const reduce = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-[1360px] px-3 pt-3 md:px-6 md:pt-5">
-      <div className="grid overflow-hidden rounded-[28px] bg-brand text-on-brand lg:min-h-[calc(100dvh-88px-40px)] lg:max-h-[860px] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+    <section className="mx-auto max-w-[1420px] px-[var(--ink-x)] pt-[var(--ink-top)]">
+      <InkPanel className="grid lg:min-h-[calc(100dvh-var(--header)-var(--ink-top)-72px)] lg:max-h-[860px] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <motion.div
-          variants={stagger}
-          initial={reduce ? false : "hidden"}
+          variants={sequence}
+          initial="hidden"
           animate="show"
           className="@container self-center px-[clamp(20px,4.6vw,72px)] pb-10 pt-[clamp(36px,5vw,64px)] lg:py-16"
         >
@@ -98,7 +98,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0 }}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.25, ease: "easeOut" }}
           className="relative h-[clamp(340px,92vw,520px)] lg:h-auto"
@@ -108,7 +108,7 @@ export default function Hero() {
             <HeroWall />
           </div>
         </motion.div>
-      </div>
+      </InkPanel>
     </section>
   );
 }

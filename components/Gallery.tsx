@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Img, Row, RowKind } from "@/lib/projects";
 import { useLang } from "./LangProvider";
@@ -33,7 +33,6 @@ export default function Gallery({
   color: string;
 }) {
   const { t } = useLang();
-  const reduce = useReducedMotion();
   const flat = useMemo(() => rows.flatMap((r) => r.images), [rows]);
   const [index, setIndex] = useState<number | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -90,7 +89,7 @@ export default function Gallery({
                     aria-label={`${t.zoom}: ${title}, ${position + 1}/${flat.length}`}
                     className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl md:rounded-2xl"
                     style={{ aspectRatio: `${lead.w} / ${lead.h}`, backgroundColor: color }}
-                    initial={reduce ? false : { opacity: 0, y: 28 }}
+                    initial={{ opacity: 0, y: 28 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -122,12 +121,12 @@ export default function Gallery({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.25 }}
+            transition={{ duration: 0.25 }}
             onClick={close}
           >
             <motion.div
               key={current.src}
-              initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="relative"

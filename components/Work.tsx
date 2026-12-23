@@ -1,10 +1,12 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "motion/react";
 import { BEHANCE_URL } from "@/lib/content";
 import { projects, type Project } from "@/lib/projects";
+import { useParallax } from "@/hooks/useParallax";
 import { useLang } from "./LangProvider";
 import ProjectCover from "./ProjectCover";
 
@@ -36,22 +38,39 @@ const sizesAttr: Record<Span, string> = {
 
 function Tile({ project, span, index }: { project: Project; span: Span; index: number }) {
   const { lang } = useLang();
-  const reduce = useReducedMotion();
+  const media = useRef<HTMLDivElement | null>(null);
+  const y = useParallax(media, (p) => `${p * -4}%`);
+  // Narrow tiles already crop their cover tightly; drifting would cut into the art.
+  const drifts = span !== "narrow";
 
   return (
     <motion.div
       className={spanClass[span]}
-      initial={reduce ? false : { opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-70px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: span === "narrow" ? 0.08 : 0 }}
     >
       <Link href={`/projetos/${project.slug}`} className="group block">
-        <div
-          className={`relative overflow-hidden rounded-2xl ring-1 ring-line ${mediaClass[span]}`}
-          style={{ backgroundColor: project.color }}
-        >
-          <ProjectCover project={project} sizes={sizesAttr[span]} priority={index === 0} />
+        <div ref={media} className={`relative ${mediaClass[span]}`}>
+          {/* The frame opens up to full size as the tile arrives. */}
+          <motion.div
+            className="absolute inset-0 overflow-hidden"
+            style={{ backgroundColor: project.color }}
+            initial={{ clipPath: "inset(9% 6% 9% 6% round 40px)" }}
+            whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Taller than the frame, so the drift never shows an edge. */}
+            <motion.div
+              className={`absolute inset-x-0 ${drifts ? "-inset-y-[5%]" : "inset-y-0"}`}
+              style={drifts ? { y } : undefined}
+            >
+              <ProjectCover project={project} sizes={sizesAttr[span]} priority={index === 0} />
+            </motion.div>
+            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-line" />
+          </motion.div>
         </div>
         <div className="mt-[16px] flex items-start justify-between gap-[16px]">
           <div>
@@ -81,7 +100,7 @@ export default function Work() {
   const { t } = useLang();
 
   return (
-    <section id="work" className="mx-auto max-w-[1360px] px-5 pt-[clamp(72px,11vw,150px)] md:px-10">
+    <section id="work" className="mx-auto max-w-[1360px] px-5 pt-[clamp(88px,13vw,186px)] md:px-10">
       <div className="mb-[clamp(28px,4vw,52px)] flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <h2 className="font-display text-[clamp(2.1rem,4.6vw,4rem)] font-bold leading-[1.02] tracking-[-0.035em]">
           {t.workHeading}

@@ -11,7 +11,7 @@ export default function Footer() {
   const link = "text-muted transition-colors duration-300 hover:text-ink";
 
   return (
-    <footer className="mx-auto max-w-[1360px] px-5 pb-[clamp(24px,3vw,36px)] pt-[clamp(64px,9vw,120px)] md:px-10">
+    <footer className="mx-auto max-w-[1360px] px-5 pb-[clamp(24px,3vw,36px)] pt-[clamp(96px,14vw,196px)] md:px-10">
       {/* Brand sign-off: the KAMI wordmark across the full width. */}
       <Reveal>
         <Wordmark className="w-full" sizes="(min-width: 1440px) 1280px, 100vw" />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, stagger, type Variants } from "motion/react";
 import { getNextProject, getProject } from "@/lib/projects";
 import { useLang } from "./LangProvider";
 import Header from "./Header";
@@ -14,9 +14,9 @@ import Reveal from "./Reveal";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const stagger: Variants = {
+const sequence: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
+  show: { transition: { delayChildren: stagger(0.08) } },
 };
 const rise: Variants = {
   hidden: { opacity: 0, y: 22 },
@@ -25,7 +25,6 @@ const rise: Variants = {
 
 export default function ProjectView({ slug }: { slug: string }) {
   const { lang, t } = useLang();
-  const reduce = useReducedMotion();
   const project = getProject(slug);
   if (!project) return null;
   const next = getNextProject(slug);
@@ -51,8 +50,8 @@ export default function ProjectView({ slug }: { slug: string }) {
       <main id="main">
         <article className="mx-auto max-w-[1360px] px-5 md:px-10">
           <motion.header
-            variants={stagger}
-            initial={reduce ? false : "hidden"}
+            variants={sequence}
+            initial="hidden"
             animate="show"
             className="pb-[clamp(36px,5vw,72px)] pt-[clamp(28px,4vw,56px)]"
           >
